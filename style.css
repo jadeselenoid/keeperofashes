@@ -141,17 +141,18 @@ svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-l
 #pembuka h1{font-size:clamp(46px,min(5.9vw,11svh),98px);line-height:1.02;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance;filter:drop-shadow(0 3px 2px rgba(0,0,0,.8)) drop-shadow(0 0 34px rgba(211,150,70,.22))}
 #pembuka .pembatas{margin:12px 0 8px;background-position:left center}
 .penulis{font:500 15px/1.4 var(--judul);letter-spacing:.17em;text-transform:uppercase;color:#d9c9a8}
-#menu-pembuka{margin-top:clamp(12px,2.6vh,28px);max-width:560px}
-#menu-pembuka>*{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px;width:100%;min-height:clamp(38px,5.8svh,52px);padding:4px 18px 4px 46px;position:relative;border:1px solid transparent;border-width:1px 0;transition:color .3s}
-#menu-pembuka>*::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(90deg,rgba(211,170,98,.34),rgba(150,40,50,.16) 50%,transparent);border:solid;border-width:1px 0;border-image:linear-gradient(90deg,var(--emas),transparent) 1;transition:opacity .35s}
-#menu-pembuka>*::after{content:"";position:absolute;left:16px;top:50%;width:11px;height:11px;margin-top:-6px;background:linear-gradient(135deg,#ff8a94,#b3142f 60%);border:1px solid var(--emas-terang);rotate:45deg;scale:0;box-shadow:0 0 14px 3px rgba(230,50,75,.7);transition:scale .35s var(--lengkung)}
-#menu-pembuka b{font:700 18px/1.2 var(--judul);letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
-#menu-pembuka small,.penulis,#kutipan{text-shadow:0 1px 3px #000,0 0 10px #000}
-#menu-pembuka small{font-size:18px;line-height:1.2;color:#c3b496;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Menu layar judul: satu kolom, permata di kiri, keterangan di kanan. */
+#menu-pembuka{display:grid;margin-top:clamp(14px,3vh,34px);max-width:500px}
+#menu-pembuka>*{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px;width:100%;min-height:clamp(54px,8svh,68px);padding:6px 22px 6px 58px;position:relative;text-align:left;border:solid rgba(211,170,98,.24);border-width:0 0 1px;transition:color .3s}
+#menu-pembuka>*::before{content:"";position:absolute;inset:0 0 -1px;z-index:-1;opacity:0;background:linear-gradient(90deg,rgba(211,170,98,.36),rgba(150,104,48,.24));border:solid var(--emas);border-width:1px 0;transition:opacity .35s}
+#menu-pembuka>*::after{content:"";position:absolute;left:24px;top:50%;width:13px;height:13px;margin-top:-7px;border:1px solid var(--emas);rotate:45deg;transition:background .35s,box-shadow .35s}
+#menu-pembuka b{font:700 20px/1.2 var(--judul);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+#menu-pembuka small{font-size:18px;line-height:1.2;color:#cdbf9f;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #menu-pembuka>.utama::before,#menu-pembuka>:hover::before,#menu-pembuka>:focus-visible::before{opacity:1}
-#menu-pembuka>.utama::after,#menu-pembuka>:hover::after,#menu-pembuka>:focus-visible::after{scale:1}
-#menu-pembuka:hover>.utama:not(:hover)::before{opacity:.35}
+#menu-pembuka>.utama::after,#menu-pembuka>:hover::after,#menu-pembuka>:focus-visible::after{background:linear-gradient(135deg,#ff8a94,#b3142f 60%);box-shadow:0 0 14px 3px rgba(230,50,75,.7)}
+#menu-pembuka:hover>.utama:not(:hover)::before{opacity:.45}
 #menu-pembuka>:hover,#menu-pembuka>.utama{color:var(--emas-terang)}
+#menu-pembuka small,.penulis,#kutipan{text-shadow:0 1px 3px #000,0 0 10px #000}
 #kutipan{font:italic 400 19px/1.4 var(--badan);max-width:44ch;margin-top:clamp(12px,2.4vh,26px);color:#bfb29a;text-wrap:balance}
 
 .panggung-sampul{perspective:1900px;display:grid;place-items:center}
@@ -560,13 +561,11 @@ button.pesan:hover{filter:brightness(1.25)}
   #pembuka h1{font-size:clamp(33px,10.4vw,68px)}
   #pembuka .pembatas{margin:6px 0 4px;background-position:center}
   .penulis{font-size:12.5px;letter-spacing:.12em}
-  #menu-pembuka{margin:14px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
-  #menu-pembuka>*{grid-template-columns:minmax(0,1fr);gap:1px;align-content:center;justify-items:center;text-align:center;padding:7px 8px;min-height:50px;background:rgba(10,8,8,.45);border-color:rgba(125,90,43,.55)}
-  #menu-pembuka>.utama{grid-column:1/-1;min-height:62px;border-color:var(--emas)}
-  #menu-pembuka>*::after{content:none}
-  #menu-pembuka>*::before{background:radial-gradient(70% 130% at 50% 100%,rgba(211,170,98,.36),rgba(150,40,50,.16) 60%,transparent);border-image:linear-gradient(90deg,transparent,var(--emas),transparent) 1}
-  #menu-pembuka b{font-size:14.5px;letter-spacing:.07em}
-  #menu-pembuka small{max-width:100%;white-space:normal;text-align:center;font-size:16px;line-height:1.15}
+  #menu-pembuka{margin:14px auto 0}
+  #menu-pembuka>*{min-height:54px;padding:5px 16px 5px 48px;gap:12px;background:rgba(10,8,8,.42)}
+  #menu-pembuka>*::after{left:19px;width:12px;height:12px}
+  #menu-pembuka b{font-size:17px;letter-spacing:.07em}
+  #menu-pembuka small{font-size:17px}
   #kutipan{margin:18px auto 0;font-size:17.5px}
   [data-layar="pembuka"] .tirai{background:linear-gradient(rgba(5,5,9,.9),rgba(5,5,9,.8) 24%,rgba(5,5,9,.3) 38%,rgba(5,5,9,.86) 62%)}
 
@@ -650,15 +649,26 @@ button.pesan:hover{filter:brightness(1.25)}
 @media (max-width:380px){
   #navigasi b{font-size:9.5px;letter-spacing:.02em}
   .cap span{font-size:13px}
-  #menu-pembuka b{font-size:13px}
+  #pembuka{padding-left:20px;padding-right:20px}
+  .penulis{font-size:12px;letter-spacing:.07em}
+  #menu-pembuka>*{padding:5px 12px 5px 42px;gap:8px}
+  #menu-pembuka>*::after{left:16px}
+  #menu-pembuka b{font-size:15px;letter-spacing:.04em}
+  #menu-pembuka small{font-size:16px}
 }
 
+@media (max-width:860px) and (max-height:700px) and (orientation:portrait){
+  .buku3d{--l:min(46vw,24svh)}
+  #pembuka{padding-top:30px;padding-bottom:26px}
+  .panggung-sampul{padding:10px 0 4px}
+  #menu-pembuka{margin-top:8px}
+  #menu-pembuka>*{min-height:48px}
+}
 /* layar pendek mendatar */
 @media (min-width:861px) and (max-height:700px){
   #pembuka{padding-top:34px;padding-bottom:34px}
   #kutipan{font-size:17px;margin-top:10px}
-  #menu-pembuka b{font-size:16px}
-  #menu-pembuka small{font-size:16.5px}
+  #menu-pembuka b{font-size:18px}
 }
 @media (max-width:960px) and (max-height:500px) and (orientation:landscape){
   #pembuka{grid-template-columns:1.5fr 1fr;padding:26px 40px;text-align:center}
@@ -666,13 +676,11 @@ button.pesan:hover{filter:brightness(1.25)}
   .pembuka-teks{display:block;width:100%;max-width:520px}
   .buku3d{--l:min(28vw,56svh)}
   #pembuka h1{font-size:34px}
-  #menu-pembuka{margin-top:4px;display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
-  #menu-pembuka>*{grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;min-height:36px;padding:3px 8px;background:rgba(10,8,8,.45)}
-  #menu-pembuka>*::after{content:none}
-  #menu-pembuka>.utama{grid-column:1/-1;min-height:44px}
-  #menu-pembuka b{font-size:13px}
-  #menu-pembuka small{font-size:14.5px;text-align:center;max-width:100%}
-  #menu-pembuka>:not(.utama) small,#kutipan{display:none}
+  #menu-pembuka{margin-top:6px}
+  #menu-pembuka>*{min-height:44px;padding-top:2px;padding-bottom:2px}
+  #menu-pembuka b{font-size:15px}
+  #menu-pembuka small{font-size:16px}
+  #kutipan{display:none}
   #pembuka .pembatas{margin:0;height:18px}
   #peta{min-height:260px;height:calc(100svh - 120px)}
   [data-layar="baca"] #ikon-suara{top:2px}

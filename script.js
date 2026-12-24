@@ -317,11 +317,11 @@
   $(".penulis").textContent = K.barisPenulis || K.penulis;
   const I = K.istilah;
   const LUKIS = {
-    embers: '<path d="M14 4c1 5 7 7.500 7 13a7 7 0 0 1-14 0c0-3.500 2.500-4.500 3.500-7.500 1.500 1.300 2.300 2.600 2.500 4.200 1.500-2.600 1.700-6 1-9.700z"/>',
+    embers: '<path fill="currentColor" stroke="none" d="M14 14.6c2.500 0 3.500 1.900 4.900 3.500 1.500 1.700 1.500 4.500-.9 5.200-1.600.4-2.500-.6-4-.6s-2.400 1-4 .6c-2.400-.7-2.400-3.500-.9-5.200 1.400-1.600 2.400-3.500 4.900-3.500zM10.700 6.500c1.300 0 2.100 1.400 2.100 3.200s-.8 3.200-2 3.200-2.100-1.400-2.100-3.200.8-3.200 2-3.200zM17.300 6.500c1.200 0 2 1.400 2 3.200s-.9 3.200-2.100 3.200-2-1.400-2-3.200.8-3.200 2.100-3.200zM5.600 11.500c1.100-.4 2.300.6 2.900 2.200s.2 3.100-.9 3.500-2.300-.6-2.900-2.200-.2-3.100.9-3.500zM22.400 11.500c1.100.4 1.500 1.900.9 3.500s-1.800 2.600-2.900 2.200-1.500-1.900-.9-3.500 1.800-2.600 2.900-2.200zM9.800 5.800L10 2.800l1.500 2.900zM18.200 5.800L18 2.800l-1.500 2.900zM4.200 10.900L3.400 8.300l2.300 2.100zM23.800 10.900l.8-2.600-2.300 2.100z"/>',
     keepers: '<path d="M6 5l5 4h6l5-4-1 9-3 3-1 5-3 2-3-2-1-5-3-3zM10.500 14l2.500 1.500M17.500 14L15 15.500"/>',
     remains: '<path d="M5 11h18v12H5zM5 11l2.500-6h13L23 11M5 16h18M12.500 14.500h3v3.500h-3z"/>',
     borders: '<path d="M4 7l6.500-2.500 7 2.500L24 4.500V21l-6.500 2.500-7-2.500L4 23.500zM10.500 4.500V21M17.500 7v16.500"/>',
-    setelan: '<path d="M4 24h20M6 24V11c0-4 4-7 8-7s8 3 8 7v13M10 24c0-5 4-5 4-11 1 6 4 6 4 11"/>',
+    setelan: '<path d="M4 24h20M6 24V11c0-4 4-7 8-7s8 3 8 7v13"/><path fill="currentColor" stroke="none" transform="translate(6.6 9.6) scale(.53)" d="M14 14.6c2.500 0 3.500 1.900 4.900 3.500 1.500 1.700 1.500 4.500-.9 5.200-1.600.4-2.500-.6-4-.6s-2.400 1-4 .6c-2.400-.7-2.400-3.500-.9-5.200 1.400-1.600 2.400-3.500 4.900-3.500zM10.700 6.500c1.300 0 2.100 1.400 2.100 3.200s-.8 3.200-2 3.200-2.100-1.400-2.100-3.200.8-3.200 2-3.200zM17.300 6.500c1.200 0 2 1.400 2 3.200s-.9 3.200-2.100 3.200-2-1.400-2-3.200.8-3.200 2.100-3.200zM5.600 11.500c1.100-.4 2.300.6 2.900 2.200s.2 3.100-.9 3.500-2.300-.6-2.900-2.200-.2-3.100.9-3.500zM22.400 11.500c1.100.4 1.500 1.900.9 3.500s-1.800 2.600-2.900 2.200-1.500-1.900-.9-3.500 1.800-2.600 2.900-2.200zM9.800 5.800L10 2.800l1.500 2.900zM18.200 5.800L18 2.800l-1.500 2.900zM4.200 10.900L3.400 8.300l2.300 2.100zM23.800 10.900l.8-2.600-2.300 2.100z"/>',
     kunci: '<path d="M8 13h12v10H8zM10.500 13V9.500a3.500 3.500 0 0 1 7 0V13M14 17v2.500"/>'
   };
   const svg = i => `<svg viewBox="0 0 28 28" aria-hidden="true">${i}</svg>`;
@@ -339,10 +339,8 @@
     const t = data.terakhir != null && BAB[babKe(data.terakhir)];
     const isi = (i, extra) => `<b>${aman(i.nama)}</b><small>${aman(extra || i.arti)}</small>`;
     $("#menu-pembuka").innerHTML =
-      (t ? `<a class="utama" href="#/baca/${t.id}">${isi(I.lanjut, t.label === t.judul ? t.label : t.label + ": " + t.judul)}</a>` : "")
-      + `<a class="${t ? "" : "utama"}" href="#/baca/${BAB[0].id}/awal">${isi(I.mulai, t ? "Read From The Start" : "")}</a>`
-      + (t ? "" : `<button type="button" data-buka="belum">${isi(I.lanjut)}</button>`)
-      + RUTE.map(([r, i]) => `<a href="#/${r}">${isi(i)}</a>`).join("")
+      (t ? `<a class="utama" href="#/baca/${t.id}">${isi(I.lanjut, t.label)}</a>` : `<a class="utama" href="#/baca/${BAB[0].id}/awal">${isi(I.mulai)}</a>`)
+      + `<a href="#/embers">${isi(I.daftarBab)}</a>`
       + `<button type="button" data-buka="setelan">${isi(I.setelan)}</button>`;
     suasanaPembuka();
   }
@@ -643,7 +641,7 @@
     istana: '<path d="M5 23V9l3-4 3 4v4h6V9l3-4 3 4v14zM12 23v-5c0-2 4-2 4 0v5"/>', jejak: '<path d="M14 23c-4 0-6-2-5-5s3-4 5-4 4 1 5 4-1 5-5 5zM8 13.500c-1-1-1-3 0-4M12 10c-.7-1.500-.4-3.500.6-4.500M16 10c.7-1.500.4-3.500-.6-4.500M20 13.500c1-1 1-3 0-4"/>',
     pohon: '<path d="M14 4l6 8h-3l5 7H6l5-7H8zM14 19v5"/>', tembaga: '<path d="M5 20l3-7h12l3 7zM9.500 13l2-5h5l2 5"/>', jembatan: '<path d="M4 19h20M4 15c6-7 14-7 20 0M8 19v-6M14 19v-9M20 19v-6"/>',
     lumbung: '<path d="M4 13l3-6 7-3 7 3 3 6M6 12v11h16V12M10 23v-8h8v8M10 15l8 8M18 15l-8 8"/>', gandum: '<path d="M14 24V9M14 9c-2-2-2-4 0-6 2 2 2 4 0 6zM14 14c-3 0-5-2-5-5 3 0 5 2 5 5zM14 14c3 0 5-2 5-5-3 0-5 2-5 5zM14 20c-3 0-5-2-5-5 3 0 5 2 5 5zM14 20c3 0 5-2 5-5-3 0-5 2-5 5z"/>',
-    celah: '<path d="M5 24l3-18 4 3-1 6 1 9M23 24L20 6l-4 3 1 6-1 9"/>', sumur: '<path d="M7 15h14v8H7zM5 15h18M8 15V8M20 15V8M5 9l9-5 9 5zM14 9v3"/>', abu: '<path d="M8 23h12M11 23l-3-8h12l-3 8M12 12c0-3 3-3 3-7 1 3 2 4 1 7"/>'
+    celah: '<path d="M5 24l3-18 4 3-1 6 1 9M23 24L20 6l-4 3 1 6-1 9"/>', sumur: '<path d="M7 15h14v8H7zM5 15h18M8 15V8M20 15V8M5 9l9-5 9 5zM14 9v3"/>', abu: '<path d="M8 23h12M11 23l-3-8h12l-3 8M12 11.500c-1.500-2 1.500-3 0-5.500M16 11.500c-1.500-2 1.500-3 0-5.500"/>'
   };
   const terbalik = () => petaKini === "dunia" && bidang.classList.contains("dibalik");
   function letakTitik() {
@@ -730,7 +728,7 @@
   /* Goresan cakar di atas dan di bawah baris "Ash kept by". */
   const cakar = `<svg class="cakar" viewBox="6 6 234 31" aria-hidden="true"><path d="M10.0 23.5L17.2 22.4L24.4 22.1L31.6 21.6L38.8 21.3L46.0 20.6L53.2 20.6L60.4 20.1L67.6 20.1L74.8 19.3L82.0 19.4L89.2 19.1L96.4 18.4L103.6 18.2L110.8 17.7L118.0 17.4L125.2 17.0L132.4 16.3L139.6 16.0L146.8 15.2L154.0 14.9L161.2 14.3L168.4 13.8L175.6 13.3L182.8 12.7L190.0 11.9L197.2 11.4L204.4 10.8L211.6 10.2L218.8 9.6L226.0 9.0L218.8 10.0L211.6 10.8L204.4 11.8L197.2 12.7L190.0 13.2L182.8 14.2L175.6 15.3L168.4 15.7L161.2 16.8L154.0 17.1L146.8 18.0L139.6 18.2L132.4 19.7L125.2 19.5L118.0 20.0L110.8 20.7L103.6 21.9L96.4 22.3L89.2 22.0L82.0 23.1L74.8 23.4L67.6 23.5L60.4 23.8L53.2 23.6L46.0 24.4L38.8 24.3L31.6 24.6L24.4 23.8L17.2 24.2zM26.0 33.5L33.0 32.4L40.0 32.1L47.0 31.7L54.0 31.4L61.0 31.2L68.0 30.6L75.0 30.5L82.0 30.5L89.0 29.8L96.0 29.7L103.0 29.2L110.0 28.9L117.0 28.7L124.0 28.4L131.0 27.8L138.0 27.6L145.0 27.0L152.0 26.8L159.0 26.2L166.0 25.6L173.0 25.1L180.0 24.6L187.0 24.0L194.0 23.5L201.0 22.8L208.0 22.2L215.0 21.7L222.0 21.2L229.0 20.5L236.0 20.0L229.0 20.9L222.0 21.8L215.0 22.6L208.0 23.5L201.0 24.3L194.0 25.1L187.0 25.9L180.0 26.5L173.0 27.4L166.0 28.1L159.0 28.6L152.0 29.2L145.0 29.8L138.0 30.7L131.0 31.0L124.0 31.2L117.0 31.9L110.0 32.4L103.0 32.7L96.0 33.1L89.0 33.5L82.0 33.1L75.0 33.4L68.0 33.9L61.0 34.4L54.0 33.7L47.0 34.0L40.0 34.3L33.0 34.1z"/></svg>`;
   const kepala = b => `<header class="kepala"><div class="lukis" style="background-image:url('${gbr(b.gambar)}')"></div><div class="tulisan">
-      ${b.label !== b.judul ? `<p class="lbl">${aman(b.label)}</p>` : ""}<h3>${aman(b.judul)}</h3><p class="tgl">${aman(b.waktu)}</p><p class="tgl">${aman(b.tempat)}</p>${b.sudut ? `${cakar}<p class="sdt">${aman(b.sudut)}</p>${cakar.replace("cakar", "cakar bawah")}` : ""}</div></header>`;
+      ${b.label !== b.judul ? `<p class="lbl">${aman(b.label)}</p>` : ""}<h3>${aman(b.judul)}</h3><p class="tgl">${[b.waktu, b.tempat].filter(Boolean).map(aman).join("&nbsp;- ")}</p>${b.sudut ? `${cakar}<p class="sdt">${aman(b.sudut)}</p>${cakar.replace("cakar", "cakar bawah")}` : ""}</div></header>`;
   const penutup = i => {
     const n = BAB[i + 1];
     return `<div class="akhir">${svg(LUKIS.embers)}<p class="besar">${aman(I.akhirBab)}</p>${n
@@ -1182,7 +1180,6 @@
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-buka]");
     if (b && b.dataset.buka === "setelan") bukaSetelan();
-    if (b && b.dataset.buka === "belum") kabar(`There is no ember to rekindle yet. Start with <b>${aman(I.mulai.nama)}</b>.`);
     if (e.target.closest("[data-tutup]")) e.target.closest("dialog").close();
     if (e.target.matches("dialog.laci")) { const r = e.target.getBoundingClientRect(); if (e.clientX && e.clientX < r.left) e.target.close(); }
   });

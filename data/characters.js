@@ -113,6 +113,6 @@ window.KOA_CHARACTERS = [
     catatan: [],
     deskripsi: "Berumur dua puluh delapan tahun, dinamai menurut kakak perempuan kakeknya, dan belum pernah sekali pun dalam hidupnya melihat vampir.",
     kutipan: null,
-    wajah: [52.5, 9.9, 19.0, -4]
+    wajah: [51.0, 10.6, 20.4, -4]
   }
 ];

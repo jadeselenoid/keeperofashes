@@ -12563,7 +12563,7 @@ Lalu ia pergi tidur, dan meninggalkan selimutnya di sana, dan tidak memintanya k
   {
     id: 45,
     label: "Epilogue",
-    judul: "Kenapa Kau Tidak Pernah Menurut",
+    judul: "Kenapa Kau Tidak Pernah Menurut?",
     waktu: "Malam hari ketiga puluh Musim Kelam, Tahun Perjanjian 199",
     tempat: "rumah pemegang keputusan kaum Haleth, Dunhollow, Dataran Morrowyn",
     sudut: "Ash kept by Liora",
