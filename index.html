@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-tema="sepia" data-sisi="vaernholm" data-layar="pembuka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keeper of Ashes</title>
+<meta name="description" content="Keeper of Ashes, A Tale of Blood and Ash by Vaneshia.">
+<meta name="theme-color" content="#0a0d15">
+<meta property="og:title" content="Keeper of Ashes">
+<meta property="og:description" content="She Keeps What the Fire Left Behind">
+<meta property="og:image" content="assets/images/bagikan.jpg">
+<link rel="icon" type="image/png" href="assets/images/ui/ikon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Suasana di belakang seluruh layar -->
+<div id="suasana" aria-hidden="true">
+  <div class="latar"></div>
+  <div class="latar"></div>
+  <div class="tirai"></div>
+  <canvas id="cuaca"></canvas>
+  <div class="bulir"></div>
+</div>
+
+<!-- Satu ikon untuk musik dan suara latar sekaligus -->
+<button id="ikon-suara" class="ikon" type="button" aria-pressed="false" aria-label="Unmute Sound">
+  <svg viewBox="0 0 28 28" aria-hidden="true">
+    <path class="badan" d="M5 11.2h4.2L15 6.4v15.2l-5.8-4.8H5z"/>
+    <path class="gema" d="M18.4 10.4c1.9 2 1.9 5.2 0 7.2"/>
+    <path class="gema dua" d="M21.4 7.6c3.5 3.6 3.5 9.2 0 12.8"/>
+    <path class="coret" d="M19 10.8l5.6 6.4M24.6 10.8L19 17.2"/>
+  </svg>
+</button>
+
+<header id="pita">
+  <a class="cap" href="#/"><img src="assets/images/ui/serigala-kecil.webp" alt="" width="34" height="39"><span data-judul></span></a>
+  <nav id="navigasi" aria-label="Main Navigation"></nav>
+</header>
+
+<main id="isi">
+
+  <section id="pembuka" class="layar" aria-label="Opening">
+    <div class="tepi-layar" aria-hidden="true"></div>
+    <div class="pembuka-teks">
+      <h1 data-judul></h1>
+      <div class="pembatas" aria-hidden="true"></div>
+      <p class="penulis"></p>
+      <nav id="menu-pembuka" aria-label="Main Menu"></nav>
+      <blockquote id="kutipan"></blockquote>
+    </div>
+    <div class="panggung-sampul">
+      <button id="sampul" type="button" aria-label="Flip The Book">
+        <span class="buku3d">
+          <span class="tepi-kertas"></span>
+          <span class="muka">
+            <span class="garis-emas"></span>
+            <span class="jendela-sampul"><img class="lukisan-sampul" alt=""><img class="lambang" alt="A Metal Wolf Head With Burning Eyes"></span>
+            <b data-judul></b><i data-penulis></i>
+          </span>
+          <span class="punggung-buku">
+            <span class="garis-emas"></span>
+            <img class="lambang-kecil" alt=""><i data-tagline></i>
+          </span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section id="embers" class="layar halaman" aria-labelledby="j-embers" hidden>
+    <div class="kepala-halaman"><h2 id="j-embers"></h2><p class="arti"></p><p id="ringkas-maju"></p></div>
+    <div class="embers-isi">
+      <div class="jendela-bab" aria-hidden="true"><div class="kaca"></div><p></p></div>
+      <div id="daftar-bab"></div>
+    </div>
+  </section>
+
+  <section id="keepers" class="layar halaman" aria-labelledby="j-keepers" hidden>
+    <div class="kepala-halaman"><h2 id="j-keepers"></h2><p class="arti"></p></div>
+    <div id="panggung-tokoh" aria-live="polite"></div>
+    <div id="deret-tokoh" role="group" aria-label="Choose A Character"></div>
+  </section>
+
+  <section id="remains" class="layar halaman" aria-labelledby="j-remains" hidden>
+    <div class="kepala-halaman"><h2 id="j-remains"></h2><p class="arti"></p><p id="ringkas-bukti"></p></div>
+    <div class="ruang-arsip">
+      <div id="saring-bukti" role="group" aria-label="Filter Evidence"></div>
+      <div id="meja"></div>
+      <aside id="rincian" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="borders" class="layar halaman" aria-labelledby="j-borders" hidden>
+    <div class="kepala-halaman"><h2 id="j-borders"></h2><p class="arti"></p>
+      <div id="pilih-peta" role="group" aria-label="Choose A Map"></div></div>
+    <div id="peta">
+      <div class="bidang"><div class="gambar-peta"></div></div>
+      <div class="alat-peta">
+        <button type="button" data-peta="+" aria-label="Zoom In">+</button>
+        <button type="button" data-peta="-" aria-label="Zoom Out">&minus;</button>
+        <button type="button" data-peta="0" aria-label="View Whole Map"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 11V5h6M17 5h6v6M23 17v6h-6M11 23H5v-6"/></svg></button>
+        <button type="button" data-peta="balik" id="balik-peta" hidden>North Down</button>
+      </div>
+      <div class="legenda" aria-hidden="true"><span class="l-buka">Unlocked</span><span class="l-pilih">Selected</span><span class="l-kunci">Still Ash</span></div>
+      <div class="kompas" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="25"/><path d="M40 6l6 28 28 6-28 6-6 28-6-28-28-6 28-6z"/><path class="isi" d="M40 6l6 28-6 6zM40 74l-6-28 6-6zM74 40l-28 6-6-6zM6 40l28-6 6 6z"/></svg><b>N</b></div>
+      <aside id="keterangan-tempat" aria-live="polite" hidden></aside>
+    </div>
+  </section>
+
+  <section id="baca" class="layar" aria-label="Reading" hidden>
+    <div class="bilah atas">
+      <a class="ikon" href="#/embers" aria-label="Back To Chapter Index"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M17.5 6.5L10 14l7.5 7.5"/></svg></a>
+      <p id="judul-bab"></p>
+      <button id="ikat" class="ikon" type="button" aria-pressed="false" aria-label="Tie A Knot On This Page"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5h10v18l-5-4.4L9 23z"/></svg></button>
+      <button id="buka-simpul" class="ikon" type="button" aria-label="Open Knots"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10.5 8H23M10.5 14H23M10.5 20H23M5 8h.6M5 14h.6M5 20h.6"/></svg></button>
+      <button id="buka-setelan" class="ikon" type="button" aria-label="Open Settings"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4.5c.9 4.4 6.4 6.8 6.4 12a6.4 6.4 0 0 1-12.8 0c0-3 2.2-4 3.2-7 1.3 1.3 2 2.4 2.1 3.9 1.5-2.3 1.7-5.3 1.1-8.900z"/></svg></button>
+    </div>
+    <div id="panggung-baca" lang="id"></div>
+    <div class="bilah bawah">
+      <button id="mundur" type="button" class="ikon" aria-label="Previous Page"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M23 14H6M12 7.500L5.5 14l6.5 6.5"/></svg></button>
+      <input id="maju-bab" type="range" min="0" max="100" value="0" step="1" aria-label="Reading Position In This Chapter">
+      <output id="nomor"></output>
+      <button id="maju" type="button" class="ikon" aria-label="Next Page"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 14h17M16 7.500l6.5 6.5-6.5 6.5"/></svg></button>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg-setelan" class="laci" aria-labelledby="j-setelan"></dialog>
+<dialog id="dlg-simpul" class="laci" aria-labelledby="j-simpul"></dialog>
+<dialog id="dlg-bukti" class="penuh" aria-label="Found Evidence"></dialog>
+<dialog id="dlg-zoom" class="penuh" aria-label="Enlarged Image"></dialog>
+
+<div id="kabar" role="status"></div>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#0a0d15;color:#ddd;z-index:99">This website needs JavaScript.</p></noscript>
+
+<script src="config.js"></script>
+<script src="data/chapters.js"></script>
+<script src="data/evidence.js"></script>
+<script src="data/locations.js"></script>
+<script src="data/characters.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
