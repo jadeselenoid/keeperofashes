@@ -3623,8 +3623,6 @@ Ia menoleh kepada Nyonya Harwen.
 
 “Catat. Malam ini, pemegang tanggung jawab jaminan Perjanjian Vren menolak jaminan itu.”
 
-[[bukti:penolakan-jaminan]]
-
 Ada bunyi yang bergerak melewati aula itu, bunyi dua ratus orang yang menarik napas tidak pada waktu yang sama.
 
 “Menolak, Tuan Putri?”
@@ -3634,6 +3632,8 @@ Ada bunyi yang bergerak melewati aula itu, bunyi dua ratus orang yang menarik na
 Seseorang mulai memprotes. Tuan Putri mengangkat satu tangan, dan protes itu berhenti di tengah kata.
 
 “Dan karena saya tahu kalian akan bertanya,” katanya, “tidak, Dewan Tinggi tidak bisa membatalkan ini. Jaminan adalah tanggung jawab pribadi, bukan tanggung jawab dewan. Kalian sendiri yang menulis pasal itu seperti itu, sembilan tahun lalu, supaya kalau jaminan mati, yang disalahkan satu orang dan bukan kalian semua.”
+
+[[bukti:penolakan-jaminan]]
 
 Lalu ia berbalik menghadap Liora, dan sejak saat itu sampai akhir, ia tidak berhenti menatapnya.
 

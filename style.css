@@ -462,7 +462,7 @@ dialog::backdrop{background:rgba(5,5,8,.62);backdrop-filter:blur(3px);animation:
 .surat.juru{font-family:"IM Fell",serif;font-size:21px}
 .surat.cetak{font-family:var(--badan)!important;font-size:20px!important;line-height:1.55!important}
 .surat.maklumat{text-align:center;border:1px solid #6d4c31;outline:3px double #6d4c31;outline-offset:-14px;padding:clamp(40px,5vw,66px);font-family:"IM Fell",serif;font-size:22px}
-.surat .kop{font:700 21px/1.35 var(--judul);color:#7d1f2b;margin-bottom:22px;text-align:center}
+.surat .kop{text-wrap:balance;font:700 21px/1.35 var(--judul);color:#7d1f2b;margin-bottom:22px;text-align:center}
 .surat .pinggir{border-top:1px solid rgba(70,40,20,.35);margin-top:24px!important;padding-top:14px;color:#7d1f2b}
 .surat.catatan{background-image:url(assets/images/kertas.webp);background-color:#d8ccb4}
 .surat.hangus{-webkit-mask:none;clip-path:polygon(0 0,100% 0,100% 71%,96% 76%,97% 82%,91% 85%,88% 92%,80% 91%,74% 97%,66% 95%,55% 100%,0 100%)}

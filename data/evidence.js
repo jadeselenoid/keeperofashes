@@ -38,12 +38,13 @@ window.KOA_EVIDENCE = [
     id: "perjanjian-vren",
     jenis: "berkas",
     bentuk: "berkas",
-    judul: "Treaty of Vren, Article Fourteen",
+    judul: "The Treaty of Vren",
     gambar: "benda/perjanjian-vren",
-    ringkas: "Pasal yang tidak menyebut kata sandera sekali pun.",
-    isi: "Pasal keempat belas tidak menyebut kata sandera sekali pun. Yang dipakai adalah kata jaminan, dan kata itu diulang empat kali dalam tiga kalimat, dan pada pengulangan yang keempat Liora mendengar namanya sendiri diselipkan di tengahnya, satu kali, dengan nada yang sama seperti ketika orang membacakan jumlah karung gandum.\n\nDi dalam pasal itu namanya ditulis lengkap, dan itu baru kedua kalinya seumur hidup Liora mendengar namanya disebut lengkap oleh orang asing. Liora Haleth, anak Garrick Haleth, dari Kaum Haleth di Dataran Morrowyn.\n\nDi Dunhollow, kata haleth dalam bahasa lama berarti abu perapian: abu yang ditimbun semalaman di atas bara supaya api bisa dinyalakan lagi besok pagi tanpa harus mulai dari awal. Nenek-nenek di desa memakai kata itu untuk memuji anak yang pendiam dan tahan lama.",
+    ringkas: "Sebagian pasal dari Perjanjian Vren. Pasal keempat belas tidak menyebut kata sandera sekali pun.",
+    isi: "Antara takhta Caelrath, atas nama Wangsa Veyra, dan kaum-kaum di Dataran Morrowyn.\n\n*Pasal Kesatu*\nSungai Vren menjadi batas antara Caelrath dan Dataran Morrowyn. Batu tanda batas berdiri di tepinya.\n\n*Pasal Kedua*\nHutan Blackmere terbuka bagi pemburu dari kedua belah pihak. Keamanan pemburu dijamin oleh pihak yang menjaga sisi tempat ia berburu.\n\n*Pasal Ketiga*\nSenjata tidak boleh dibawa masuk ke tanah netral. Jumlah orang bersenjata di dekat Sungai Vren dibatasi menurut jaraknya dari tepi sungai.\n\n*Pasal Keempat*\nTanah netral dijaga dari dua sisi. Pada sisinya masing-masing, pihak yang menjaga bertanggung jawab atas keamanan dari gangguan yang berasal dari wilayahnya sendiri.\n\n*Pasal Kelima*\nTernak yang hilang di seberang batas dikembalikan, atau diganti dengan ternak yang sama jumlahnya. Apabila yang hilang bukan ternak, berlaku pasal ketujuh.\n\n*Pasal Keenam*\nTamu dari pihak lain dijamin keselamatannya sepanjang ia berada di dalam tembok. Perlindungan itu berlaku sejak ia melewati gerbang sampai ia melewatinya kembali.\n\n*Pasal Ketujuh*\nApabila yang hilang bukan ternak, pihak yang kehilangan berhak menuntut penjelasan dalam perundingan.\n\n*Pasal Kedelapan*\nTempat perundingan disebut dengan jarak dan arah, bukan dengan nama.\n\n*Pasal Kesembilan*\nDalam perundingan, pihak yang menuntut berbicara lebih dulu. Pihak yang dituntut menjawab tanpa dipotong. Juru tulis kedua belah pihak mencatat, dan apabila catatan keduanya berbeda, yang berlaku adalah catatan pihak yang menuntut.\n\n*Pasal Keempat Belas*\nSelama perjanjian ini berlaku, Dataran Morrowyn menempatkan satu orang sebagai jaminan di dalam tembok Caelrath. Jaminan menjadi tanggung jawab pribadi pemegangnya, yang namanya disebut dalam pasal tersendiri, dan apabila Dataran Morrowyn melanggar perjanjian ini, jaminan dijalankan oleh pemegangnya. Sejak hari pembacaan ini, jaminan yang dimaksud adalah Liora Haleth, anak Garrick Haleth, dari Kaum Haleth di Dataran Morrowyn, sampai perjanjian ini selesai.\n\nAtas nama Wangsa Veyra dan takhta Caelrath, jaminan diterima.",
     tangan: "juru",
-    bab: 1
+    bab: 1,
+    kop: "Perjanjian Vren, dibacakan di Istana Vaernholm, Musim Luruh, Tahun Perjanjian 1"
   },
   {
     id: "roti-putih",
@@ -72,7 +73,7 @@ window.KOA_EVIDENCE = [
     judul: "Appointment of the Attendant",
     gambar: "benda/maklumat-pengiring",
     ringkas: "Dibacakan Nyonya Harwen di dapur bawah, bukan di aula.",
-    isi: "“Mulai hari ini, jaminan Haleth menjadi pengiring pribadi Tuan Putri,” katanya kepada ruangan yang penuh pelayan manusia. “Kamarnya dipindah ke lantai empat. Tugasnya ditentukan langsung oleh Tuan Putri, dan tidak ada satu pun dari kalian yang boleh menyuruhnya mengerjakan apa pun lagi.”",
+    isi: "Untuk dibacakan kepada seluruh pelayan di dapur bawah.\n\nMulai hari ini, jaminan Haleth menjadi pengiring pribadi Tuan Putri. Kamarnya dipindah ke lantai empat. Tugasnya ditentukan langsung oleh Tuan Putri, dan tidak ada satu pun dari kalian yang boleh menyuruhnya mengerjakan apa pun lagi.\n\nNyonya Harwen",
     kop: "Vaernholm, Musim Tunas, Tahun Perjanjian 4",
     bab: 4
   },
@@ -83,10 +84,11 @@ window.KOA_EVIDENCE = [
     judul: "The Attendant's Schedule",
     gambar: "benda/jadwal-pengiring",
     ringkas: "Daftar baru yang dibacakan pada suatu pagi. Baris di pinggirnya ditulis belakangan, dengan tinta berbeda.",
-    isi: "Tuan Putri memanggilnya pada suatu pagi dan membacakan daftar baru: kotak tinta diantar sebelum lonceng keempat, bukan sesudah; koridor lantai tiga tidak lagi dipakai, melainkan tangga timur; dan apabila Tuan Putri sedang berada di dewan, pengiringnya menunggu di ruangan penuh buku dan tidak berjalan ke mana pun.",
+    isi: "Bangun pada lonceng kedua, bukan pada lonceng pertama.\n\nKotak tinta diantar sebelum lonceng keempat, bukan sesudah.\n\nKoridor lantai tiga tidak lagi dipakai. Lewat tangga timur.\n\nApabila aku sedang berada di dewan, pengiring menunggu di ruangan penuh buku dan tidak berjalan ke mana pun.\n\nKalau dilanggar, berdiri di taman dan menghitung pohon sampai tengah malam.",
     pinggir: "Dia tetap lewat sana. Tentu saja dia tetap lewat sana.",
     tangan: "evangeline",
-    bab: 5
+    bab: 5,
+    kop: "Jadwal pengiring. Yang lama tidak berlaku lagi."
   },
   {
     id: "selimut-kuda",
@@ -115,9 +117,10 @@ window.KOA_EVIDENCE = [
     judul: "The Letter Written Four Times",
     gambar: "benda/surat-keempat",
     ringkas: "Surat kepada ayahnya, disusun seperti laporan pagar.",
-    isi: "Yang keempat ia tulis sebagaimana ayahnya dulu menulis laporan pagar, yaitu tanpa satu pun kata yang tidak diperlukan.\n\nIa menuliskan nama tanaman akarnya. Ia menuliskan bahwa perebusannya dua kali dan penguncinya air abu. Ia menuliskan berapa lama warnanya bertahan di bawah hujan, dan ia menuliskannya dalam hari, bukan dalam musim, karena ayahnya selalu mengatakan bahwa orang yang melapor dalam musim sedang menyembunyikan sesuatu. Ia tidak menuliskan satu pun nama orang di gedung itu.\n\nDi baris terakhir ia menuliskan bahwa ia sehat dan bahwa ia tidak memerlukan apa-apa, dan kedua keterangan itu adalah satu-satunya kebohongan di dalam seluruh surat itu.",
+    isi: "Untuk Ayah.\n\nAda kain ditemukan tersangkut di semak di utara Vren, dua puluh langkah dari tempat dua pemburu mati. Kain tenun kasar dengan garis ganda di pinggirannya. Kata orang di sini, kain itu sudah sebulan di sana, sudah kehujanan dua kali, dan warnanya belum pudar.\n\nWarna garis ganda kita dibuat dari kulit akar jelatang. Perebusannya dua kali. Penguncinya air abu.\n\nDi bawah hujan, warna itu bertahan dua hari. Sesudah itu bagian pinggirnya habis.\n\nKain itu bukan buatan Dunhollow, atau kain itu baru diletakkan di sana.\n\nAku sehat. Aku tidak memerlukan apa-apa.",
     segel: "abu",
-    bab: 11
+    bab: 11,
+    tangan: "liora"
   },
   {
     id: "penolakan-jaminan",
@@ -125,9 +128,9 @@ window.KOA_EVIDENCE = [
     bentuk: "maklumat",
     judul: "Refusal of the Surety",
     gambar: "benda/penolakan-jaminan",
-    ringkas: "Dicatat Nyonya Harwen atas perintah Tuan Putri, di hadapan seluruh aula.",
-    isi: "“Malam ini, pemegang tanggung jawab jaminan Perjanjian Vren menolak jaminan itu.”",
-    kop: "Vaernholm, Musim Luruh, Tahun Perjanjian 10",
+    ringkas: "Catatan sidang di Aula Besar, ditulis Nyonya Harwen atas perintah Tuan Putri.",
+    isi: "Dibacakan di hadapan aula: Perjanjian Vren, pasal keempat belas; hasil pemeriksaan perbatasan; temuan kain tenun bergaris ganda; dan keputusan sementara Dewan Tinggi tertanggal hari ini. Pelaksanaan pasal diserahkan kepada pemegang tanggung jawab jaminan.\n\nMalam ini, pemegang tanggung jawab jaminan Perjanjian Vren menolak jaminan itu.\n\nJaminan dikembalikan. Alasan yang disebutkan: rusak, tidak terawat, dan tidak sepadan dengan biaya pemeliharaannya selama sembilan tahun.\n\nHukuman cambuk dijalankan malam ini di pelataran, di hadapan wangsa perbatasan. Begitu hukuman itu selesai, yang bersangkutan bukan lagi jaminan Caelrath, dan pasal keempat belas tidak punya orang untuk dijalankan.\n\nSiapa pun yang menyentuhnya di dalam tembok sesudah itu akan ditangani Tuan Putri sebagai urusan pribadi.\n\nDewan Tinggi tidak dapat membatalkan keputusan ini. Jaminan adalah tanggung jawab pribadi, bukan tanggung jawab dewan.\n\nDicatat oleh Nyonya Harwen",
+    kop: "Vaernholm, malam ketujuh belas Musim Luruh, Tahun Perjanjian 10",
     bab: 12
   },
   {
@@ -137,7 +140,7 @@ window.KOA_EVIDENCE = [
     judul: "The Scroll Sealed by the Throne",
     gambar: "benda/gulungan-takhta",
     ringkas: "Tiga kalimat, tanpa nama di bagian bawahnya. Hanya segel.",
-    isi: "Bahwa seorang warga Caelrath ditemukan mati di tanah netral. Bahwa Dataran Morrowyn bertanggung jawab atas keamanan tanah netral di sisi utara berdasarkan Perjanjian Vren yang telah diperbarui. Dan bahwa takhta menuntut penjelasan dari pemegang keputusan Kaum Haleth secara langsung, di tempat, dalam waktu tujuh hari.",
+    isi: "Seorang warga Caelrath ditemukan mati di tanah netral.\n\nDataran Morrowyn bertanggung jawab atas keamanan tanah netral di sisi utara berdasarkan Perjanjian Vren yang telah diperbarui.\n\nTakhta menuntut penjelasan dari pemegang keputusan Kaum Haleth secara langsung, di tempat, dalam waktu tujuh hari.",
     segel: "mahkota",
     tangan: "juru",
     bab: 13
@@ -161,7 +164,7 @@ window.KOA_EVIDENCE = [
     judul: "Seven Lines",
     gambar: "benda/daftar-tujuh-baris",
     ringkas: "Daftar yang ditulis Liora sebelum tidur, tanpa niat menyimpannya.",
-    isi: "Roti di ambang pintu. Huruf-huruf di ruangan penuh buku. Kendi yang pecah di dapur bawah. Peta dengan utara di bawah. Selimut dari gudang bawah. Perapian yang menyala di lorong tanpa pipa pada musim dingin keempat. Dan satu hal lagi yang ia tulis paling akhir, yaitu bahwa dalam sembilan tahun tidak ada satu orang pun di rumah itu yang pernah memukul wajahnya, padahal punggung dan tangan dan tengkuk adalah urusan lain.",
+    isi: "Roti di ambang pintu.\n\nHuruf-huruf di ruangan penuh buku.\n\nKendi yang pecah di dapur bawah.\n\nPeta dengan utara di bawah.\n\nSelimut dari gudang bawah.\n\nPerapian yang menyala di lorong tanpa pipa pada musim dingin keempat.\n\nDalam sembilan tahun, tidak ada satu orang pun di rumah itu yang pernah memukul wajah saya. Punggung, tangan, dan tengkuk adalah urusan lain.",
     tangan: "liora",
     bab: 19
   },
@@ -227,7 +230,7 @@ window.KOA_EVIDENCE = [
     judul: "The Order of Address",
     gambar: "benda/maklumat-sebutan",
     ringkas: "Dibacakan sekali lagi di dapur pada lonceng pertama.",
-    isi: "“Atas perintah Tuan Putri Caelrath. Tamu dari Dataran Morrowyn disebut dengan sebutan pemegang keputusan oleh seluruh isi istana ini, tanpa kecuali. Siapa pun yang memakai sebutan lain untuknya dikeluarkan dari Vaernholm pada hari itu juga, tanpa surat jalan dan tanpa upah bulan berjalan.”",
+    isi: "Atas perintah Tuan Putri Caelrath.\n\nTamu dari Dataran Morrowyn disebut dengan sebutan pemegang keputusan oleh seluruh isi istana ini, tanpa kecuali. Siapa pun yang memakai sebutan lain untuknya dikeluarkan dari Vaernholm pada hari itu juga, tanpa surat jalan dan tanpa upah bulan berjalan.\n\nTamu tersebut menempati kamar ketiga sayap utara.\n\nDibacakan dua kali di pelataran bawah, dan sekali lagi di dapur pada lonceng pertama.",
     kop: "Vaernholm, Musim Luruh, Tahun Perjanjian 109",
     bab: 23
   },
@@ -249,7 +252,7 @@ window.KOA_EVIDENCE = [
     judul: "Letter to Oren Vance",
     gambar: "benda/surat-untuk-oren",
     ringkas: "Ditulis untuk kertas yang akan melewati tujuh penyeberangan.",
-    isi: "Mereka sudah dua kali menghukum mati orang untuk hal ini. Dua-duanya memakai bukti yang disusun oleh tangan yang sama. Saya belum tahu tangan siapa. Saya tahu tangan itu ada di dalam gedung ini.",
+    isi: "Oren,\n\nMasa yang disepakati sudah diperpanjang satu kali dan akan habis dalam sebelas hari. Saya meminta izin dewan kaum untuk tinggal dua bulan lagi. Alasannya saya tuliskan sejauh yang bisa dituliskan di kertas yang akan melewati tujuh penyeberangan.\n\nMereka sudah dua kali menghukum mati orang untuk hal ini. Dua-duanya memakai bukti yang disusun oleh tangan yang sama. Saya belum tahu tangan siapa. Saya tahu tangan itu ada di dalam gedung ini.\n\nLiora Haleth",
     segel: "haleth",
     tangan: "liora",
     bab: 27
@@ -261,7 +264,7 @@ window.KOA_EVIDENCE = [
     judul: "Three Terms and One Sentence",
     gambar: "benda/surat-oren",
     ringkas: "Surat Oren Vance, dengan tulisan tangan yang terlalu besar untuk kertas sekecil itu.",
-    isi: "Dewan kaumnya memberinya dua bulan tambahan, dengan tiga syarat yang ditulis Oren dengan tulisan tangannya yang terlalu besar untuk kertas sekecil itu. Liora harus mengirim kabar setiap dua belas hari. Liora tidak boleh menandatangani apa pun atas nama Morrowyn. Dan apabila ada satu lagi orang Morrowyn yang mati, Liora harus pulang pada hari itu juga, tanpa menunggu izin siapa pun.\n\nKalau gedung itu sudah mulai terasa seperti rumah, pulanglah lebih cepat.",
+    isi: "Dewan kaum memberi Anda dua bulan tambahan, dengan tiga syarat.\n\nPertama, kirim kabar setiap dua belas hari.\n\nKedua, jangan menandatangani apa pun atas nama Morrowyn.\n\nKetiga, apabila ada satu lagi orang Morrowyn yang mati, Anda pulang pada hari itu juga, tanpa menunggu izin siapa pun.\n\nOren Vance\n\nKalau gedung itu sudah mulai terasa seperti rumah, pulanglah lebih cepat.",
     segel: "haleth",
     tangan: "oren",
     bab: 28
@@ -297,7 +300,8 @@ window.KOA_EVIDENCE = [
     ringkas: "Ditulis dengan tinta yang sudah berubah cokelat.",
     isi: "Tuan Casimir Dren. Wilayah Batu Pucat. Hilang pada malam keempat Musim Tunas, Tahun Perjanjian 5. Tidak ditemukan. Wilayah diserahkan kepada saudara perempuannya pada Tahun Perjanjian 7.",
     tangan: "juru",
-    bab: 30
+    bab: 30,
+    kop: "Berkas Orang Hilang, Ruang Arsip Vaernholm"
   },
   {
     id: "kertas-peti",
@@ -350,10 +354,11 @@ window.KOA_EVIDENCE = [
     judul: "The Letter from the King's Small Room",
     gambar: "benda/perintah-raja",
     ringkas: "Suratnya sudah lama habis terbakar. Yang tersisa hanya ingatan orang yang menyalinnya dua kali.",
-    isi: "Agar sandera perdamaian dari Dataran Morrowyn dihabisi di dalam tembok sebelum fajar, dan agar kematiannya dicatat sebagai demam musim luruh, dan agar tubuhnya dikembalikan ke Morrowyn dalam peti tertutup.",
+    isi: "Sandera perdamaian dari Dataran Morrowyn dihabisi di dalam tembok sebelum fajar. Kematiannya dicatat sebagai demam musim luruh. Tubuhnya dikembalikan ke Morrowyn dalam peti tertutup.",
     tangan: "juru",
     hangus: true,
-    bab: 33
+    bab: 33,
+    kop: "Dari ruang kecil Raja, malam ketujuh belas Musim Luruh, Tahun Perjanjian 10"
   },
   {
     id: "cangkir-tembaga",
@@ -381,8 +386,8 @@ window.KOA_EVIDENCE = [
     bentuk: "amplop",
     judul: "The Sixth Letter",
     gambar: "benda/surat-keenam",
-    ringkas: "Pada lipatan luarnya hanya ada satu baris: Untuk dibaca sesudahnya.",
-    isi: "Evangeline Veyra menulis bahwa peti kayu sebaiknya tidak dibuka terlalu sering karena abu beterbangan. Bahwa botol tanah liat lebih baik daripada botol kaca karena kaca memanaskan isinya di bawah matahari. Bahwa orang Morrowyn menyimpan abu orang luar sampai ada yang mengambilnya, dan karena tidak akan ada yang datang mengambilnya, Liora tidak perlu merasa berutang kepada siapa pun soal itu. Bahwa pagar petak atas tidak rusak, dan bahwa sumurnya harus diperiksa setiap musim.\n\nSelimut itu saya pakai sampai malam terakhir. Jangan berterima kasih.",
+    ringkas: "Dua pertiga surat ini berisi daftar bahan dan takaran. Yang terbaca di sini adalah sepertiga sisanya.",
+    isi: "Sembilan peti tembaga dan dua puluh satu guci tanah liat harus dikirim pulang. Nama wilayah dan nama orang yang harus menerimanya ada di lembar sebelum ini.\n\nPeti kayu sebaiknya tidak dibuka terlalu sering, karena abu beterbangan. Botol tanah liat lebih baik daripada botol kaca, karena kaca memanaskan isinya di bawah matahari.\n\nOrang Morrowyn menyimpan abu orang luar sampai ada yang mengambilnya. Tidak akan ada yang datang mengambilnya, jadi Anda tidak perlu merasa berutang kepada siapa pun soal itu.\n\nPintu keempat di dinding utara sekolah harus tetap tidak terkunci. Orang yang sedang lari tidak sempat mencari kunci.\n\nPagar petak atas tidak rusak. Sumurnya harus diperiksa setiap musim.\n\nSelimut itu saya pakai sampai malam terakhir. Jangan berterima kasih.",
     segel: "abu",
     tangan: "evangeline",
     luar: "Untuk dibaca sesudahnya.",
