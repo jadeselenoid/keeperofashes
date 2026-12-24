@@ -91,14 +91,13 @@ window.KOA_CONFIG = {
     setelan:   { nama: "Hearth",             arti: "Settings" },
     simpul:    { nama: "Knots",              arti: "Bookmarks" },
     terkunci:  "Still Ash",
+    belum:     "Unlit",                      // bab yang belum dibaca
     terbuka:   "Burning",
     selesai:   "Kept",
+    akhirBab:  "The Ember is Kept",
     tahun:     "Treaty Year",                // dipakai di catatan tokoh, benda, dan tempat
     tanpaTahun:"The Unrecorded Night"         // untuk bab yang tidak punya tahun
   },
-
-  /* Nama bagian di daftar bab. Kuncinya sama dengan `bagian` di data/chapters.js. */
-  bagian: { "I": "Part One", "II": "Part Two", "III": "Part Three", "IV": "Part Four", "V": "Part Five" },
 
   /* Pengaturan awal untuk pembaca baru.
      mode: "buku" | "gulir" | "ketik"     tema: "gelap" | "sepia" | "terang"
@@ -109,6 +108,11 @@ window.KOA_CONFIG = {
   },
 
   kataPerMenit: 200,
+
+  /* Bab dan tempat di peta terbuka semua sejak awal. Benda dan tokoh baru terbuka saat ditemui di cerita.
+     Ubah menjadi true kalau bab harus dibaca berurutan, atau kalau tempat harus ditemukan dulu. */
+  kunciBab: false,
+  kunciTempat: false,
 
   /* true = semua bab, benda, tempat, dan tokoh langsung terbuka.
      Berguna saat memeriksa isi. Kembalikan ke false sebelum dibagikan. */

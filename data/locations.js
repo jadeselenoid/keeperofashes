@@ -1,4 +1,5 @@
-/* TEMPAT. Terbuka ketika pembaca sampai di penanda [[lokasi:id]] di data/chapters.js.
+/* TEMPAT. Semua tempat terbuka sejak awal, jadi `deskripsi` jangan membocorkan cerita.
+   Kejadian di tempat itu ditulis di `catatan`.
    peta: dunia | vaernholm | dunhollow        x, y: posisi titik dalam persen dari lebar dan tinggi peta
    balik: posisi yang sama saat peta dilihat dari utara (khusus peta dunia)
    ikon : rumah batu istana jejak pohon tembaga jembatan lumbung gandum celah sumur abu
@@ -51,8 +52,8 @@ window.KOA_LOCATIONS = [
     ikon: "jejak",
     nama: "The Brush North of Vren",
     gambar: "hutan-vren",
-    deskripsi: "Dua pemburu Caelrath ditemukan mati di sisi utara sungai, pada Musim Luruh Tahun Perjanjian 10.",
-    catatan: [{"bab": 11, "teks": "Sepotong kain bergaris ganda ditemukan dua puluh langkah dari sana."}],
+    deskripsi: "Semak di sisi utara Sungai Vren.",
+    catatan: [{"bab": 10, "teks": "Dua pemburu Caelrath ditemukan mati di sini."}, {"bab": 11, "teks": "Sepotong kain bergaris ganda ditemukan dua puluh langkah dari sana."}],
     bab: 10,
     balik: [64.3, 54.5]
   },
@@ -90,8 +91,8 @@ window.KOA_LOCATIONS = [
     ikon: "jembatan",
     nama: "Marrowbridge",
     gambar: "batu-rebah",
-    deskripsi: "Sebelas hari sesudah perkara dinyatakan selesai, seorang pemuda mati di sini.",
-    catatan: [],
+    deskripsi: "Salah satu wilayah Caelrath.",
+    catatan: [{"bab": 17, "teks": "Sebelas hari sesudah perkara dinyatakan selesai, seorang pemuda mati di sini."}],
     bab: 17,
     balik: [21.9, 51.5]
   },
@@ -129,8 +130,8 @@ window.KOA_LOCATIONS = [
     ikon: "batu",
     nama: "The Pale Stone Territory",
     gambar: "peti-tembaga",
-    deskripsi: "Wilayah yang dulu dipegang Tuan Casimir Dren.",
-    catatan: [],
+    deskripsi: "Salah satu wilayah Caelrath.",
+    catatan: [{"bab": 30, "teks": "Dulu dipegang Tuan Casimir Dren."}],
     bab: 30,
     balik: [21.6, 30.6]
   },
@@ -349,8 +350,8 @@ window.KOA_LOCATIONS = [
     ikon: "",
     nama: "Lord Kesh's Study",
     gambar: "ruang-baca",
-    deskripsi: "Lantai dua sayap selatan. Papan mejanya dipotong dan dibawa pergi.",
-    catatan: [],
+    deskripsi: "Lantai dua sayap selatan.",
+    catatan: [{"bab": 29, "teks": "Papan mejanya dipotong dan dibawa pergi."}],
     bab: 29
   },
   {
@@ -409,8 +410,8 @@ window.KOA_LOCATIONS = [
     ikon: "batu",
     nama: "The Flat Stone",
     gambar: "tempat/batu-pipih",
-    deskripsi: "Batu yang menonjol dari rumput setinggi lutut, tiga puluh langkah dari pusat lingkaran.",
-    catatan: [],
+    deskripsi: "Batu yang menonjol dari rumput setinggi lutut.",
+    catatan: [{"bab": 21, "teks": "Tiga puluh langkah dari pusat lingkaran."}],
     bab: 21
   },
   {
@@ -445,8 +446,8 @@ window.KOA_LOCATIONS = [
     ikon: "rumah",
     nama: "The Room at the East End",
     gambar: "kamar-malam",
-    deskripsi: "Dinding dan lantainya papan. Papan ketiga dari pintu sengaja tidak pernah dipaku rapat.",
-    catatan: [],
+    deskripsi: "Dinding dan lantainya papan.",
+    catatan: [{"bab": 42, "teks": "Papan ketiga dari pintu sengaja tidak pernah dipaku rapat."}],
     bab: 42
   }
 ];

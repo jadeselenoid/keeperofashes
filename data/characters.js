@@ -1,4 +1,5 @@
-/* TOKOH. Tokoh terbuka saat pembaca sampai di `bab` itu. -1 = terlihat sejak awal.
+/* TOKOH. Terbuka ketika pembaca sampai di penanda [[tokoh:id]] di data/chapters.js.
+   bab: bab pertama tempat tokoh itu ditemui. -1 = terlihat sejak awal.
    gambar: berkas di dalam assets/images/
    wajah : [x, y, tinggi, putar] = tengah kepala dan puncak rambut, lalu tinggi kepala dari puncak ke dagu (persen gambar), lalu putaran (derajat)
    gambar2: gambar kedua yang baru terbuka sesudah bab tertentu selesai
@@ -9,7 +10,7 @@ window.KOA_CHARACTERS = [
     nama: "Evangeline Veyra",
     gelar: "Princess of Caelrath",
     sisi: "vaernholm",
-    bab: -1,
+    bab: 2,
     gambar: "tokoh/evangeline.webp",
     catatan: [{"bab": 5, "teks": "Menghitung segalanya, termasuk orang di setiap ruangan yang ia masuki."}, {"bab": 14, "teks": "Wajahnya sudah selesai tumbuh. Rambutnya tidak lagi dikepang."}, {"bab": 28, "teks": "Menyimpan abu yang menurut hukumnya sendiri harus dikirim pulang."}],
     deskripsi: "Pewaris takhta Caelrath dari Wangsa Veyra. Berumur delapan tahun ketika sebuah kereta hitam membawa seorang anak dari Dataran Morrowyn ke aulanya. Tidak pernah menaikkan suara, dan memakai nada yang sama untuk segala keadaan.",
@@ -21,7 +22,7 @@ window.KOA_CHARACTERS = [
     nama: "Liora Haleth",
     gelar: "Surety of the Treaty of Vren",
     sisi: "morrowyn",
-    bab: -1,
+    bab: 1,
     gambar: "tokoh/liora.webp",
     gambar2: {"berkas": "tokoh/liora-serigala.webp", "bab": 8, "label": "Second Form"},
     catatan: [{"bab": 4, "teks": "Pengiring pribadi Tuan Putri, dengan kamar di lantai empat."}, {"bab": 8, "teks": "Tubuhnya berubah untuk pertama kalinya pada musim semi tahun kelima."}, {"bab": 13, "teks": "Pemegang keputusan kaum Haleth selama tujuh puluh satu tahun."}],
@@ -46,7 +47,7 @@ window.KOA_CHARACTERS = [
     nama: "Vera",
     gelar: "Lower Kitchen Servant",
     sisi: "vaernholm",
-    bab: 3,
+    bab: 2,
     gambar: "tokoh/vera.webp",
     catatan: [{"bab": 23, "teks": "Seratus tahun kemudian, seorang keturunannya bekerja di dapur yang sama dan memakai nama yang sama."}],
     deskripsi: "Sudah bekerja di istana itu lebih lama daripada yang mau ia hitung. Tidak ramah, tetapi menjelaskan hal-hal yang tidak dijelaskan orang lain, biasanya tanpa menoleh.",

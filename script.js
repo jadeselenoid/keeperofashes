@@ -22,9 +22,14 @@
 
   /* ============ PENYIMPANAN ============ */
   const KUNCI = "keeper-of-ashes:v1";
-  const kosong = () => ({ terakhir: null, posisi: {}, selesai: [], simpul: [], bukti: [], lokasi: [], setelan: {} });
+  const kosong = () => ({ terakhir: null, posisi: {}, selesai: [], simpul: [], bukti: [], lokasi: [], tokoh: [], setelan: {} });
   let data = kosong();
   try { data = Object.assign(data, JSON.parse(localStorage.getItem(KUNCI) || "{}")); } catch (e) { /* penyimpanan rusak atau dilarang: mulai dari awal */ }
+  /* Simpanan dari versi lama belum mencatat tokoh: tokoh dari bab yang sudah dibuka tetap terbuka. */
+  if (!data.versi) {
+    data.tokoh = TOKOH.filter(t => data.posisi[t.bab] || data.selesai.includes(t.bab)).map(t => t.id);
+    data.versi = 2;
+  }
   const S = Object.assign({}, K.setelanAwal, data.setelan);
   if (!("kurangiGerak" in data.setelan) && matchMedia("(prefers-reduced-motion: reduce)").matches) S.kurangiGerak = true;
   const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(data)); } catch (e) { /* mode privat */ } };
@@ -32,11 +37,10 @@
 
   /* ============ KEADAAN CERITA ============ */
   const sudahSelesai = id => K.bukaSemua || data.selesai.includes(id);
-  const babTerbuka = i => K.bukaSemua || i <= 0 || data.selesai.includes(BAB[i].id) || data.selesai.includes(BAB[i - 1].id);
-  const babSampai = id => id < 0 || babTerbuka(Math.max(0, babKe(id)));
+  const babTerbuka = i => K.bukaSemua || !K.kunciBab || i <= 0 || data.selesai.includes(BAB[i].id) || data.selesai.includes(BAB[i - 1].id);
   const punyaBukti = id => K.bukaSemua || data.bukti.includes(id);
-  const punyaTempat = id => K.bukaSemua || data.lokasi.includes(id);
-  const tokohTerbuka = t => t.bab < 0 || (babSampai(t.bab) && (K.bukaSemua || t.bab === 0 || !!data.posisi[t.bab] || data.selesai.includes(t.bab)));
+  const punyaTempat = id => K.bukaSemua || !K.kunciTempat || data.lokasi.includes(id);
+  const tokohTerbuka = t => K.bukaSemua || t.bab < 0 || data.tokoh.includes(t.id);
   const majuBab = b => sudahSelesai(b.id) ? 1 : (data.posisi[b.id] || {}).maju || 0;
   const katanya = new Map();
   /* Keterangan waktu sebuah bab, diambil dari baris `waktu`. Tulis `tahun: "..."` di bab untuk menggantinya. */
@@ -356,12 +360,10 @@
   function renderEmbers() {
     const n = BAB.filter(b => sudahSelesai(b.id)).length;
     $("#ringkas-maju").textContent = `${n} Of ${BAB.length} Embers Kept`;
-    let bagian = null, html = "";
+    let html = "";
     BAB.forEach((b, i) => {
-      if (b.bagian && b.bagian !== bagian) html += `<h3 class="bagian-bab"><span>${aman(K.bagian[b.bagian] || b.bagian)}</span></h3>`;
-      bagian = b.bagian;
       const buka = babTerbuka(i), usai = sudahSelesai(b.id), m = majuBab(b);
-      const status = usai ? I.selesai : buka ? I.terbuka : I.terkunci;
+      const status = usai ? I.selesai : !buka ? I.terkunci : m > 0 ? I.terbuka : I.belum;
       const isi = `${buka ? `<img class="gbr" src="${gbr(b.gambar)}" alt="" loading="lazy" width="88" height="58">` : `<span class="gbr">${svg(LUKIS.kunci)}</span>`}
         <span class="jdl">${b.label !== b.judul ? `<small>${aman(b.label)}</small>` : ""}<b>${aman(b.judul)}</b></span>
         <span class="ket"><b>${aman(status)}</b>${!usai && m > 0 ? Math.round(m * 100) + "% Read" : menit(b) + " Min"}</span>
@@ -402,13 +404,18 @@
   function renderKeepers(id) {
     const ada = TOKOH.find(t => t.id === id && tokohTerbuka(t));
     if (!ada || ada.id !== tokohKini) wujud = 0;
-    tokohKini = ada ? ada.id : (TOKOH.some(t => t.id === tokohKini) ? tokohKini : TOKOH[0].id);
-    const t = TOKOH.find(x => x.id === tokohKini);
+    const kenal = TOKOH.filter(tokohTerbuka);
+    tokohKini = ada ? ada.id : (kenal.find(t => t.id === tokohKini) || kenal[0] || { id: null }).id;
+    const belum = !tokohKini, t = TOKOH.find(x => x.id === tokohKini) || TOKOH[0];
     const g2 = t.gambar2 && sudahSelesai(t.gambar2.bab) ? t.gambar2 : null;
     const berkas = g2 && wujud ? g2.berkas : t.gambar;
     const cat = (t.catatan || []).filter(c => sudahSelesai(c.bab));
-    const kutip = t.kutipan && (t.bab < 0 && t.kutipan.bab < 2 || sudahSelesai(t.kutipan.bab));
-    $("#panggung-tokoh").innerHTML = `
+    const kutip = t.kutipan && (t.kutipan.bab < 2 || sudahSelesai(t.kutipan.bab));
+    $("#panggung-tokoh").classList.toggle("belum-kenal", belum);
+    $("#panggung-tokoh").innerHTML = belum ? `
+      <div class="relung"><div class="nyala"></div><img class="sosok" src="${gbr(t.gambar)}" alt="" style="translate:-${(t.wajah || [50])[0]}% 0" width="840" height="1050"><div class="kabut"></div></div>
+      <div class="riwayat berbingkai jatidiri"><h3>${aman(I.terkunci)}</h3><p class="gelar">No Keeper Met Yet</p><div class="pembatas"></div><p class="desk">Tokoh muncul di sini setelah kamu bertemu mereka di dalam cerita.</p>
+        <a class="tombol" href="#/baca/${(BAB[babKe(data.terakhir)] || BAB[0]).id}">Start Reading</a></div>` : `
       <div class="relung" data-s="${t.sisi}" style="${gayaTutup(t)}">
         <div class="nyala"></div>
         <img class="sosok" src="${gbr(berkas)}" alt="${aman(t.nama)}" style="translate:-${(t.wajah || [50])[0]}% 0" width="840" height="1050">
@@ -426,7 +433,7 @@
       </div>`;
     $("#deret-tokoh").innerHTML = TOKOH.map(x => {
       const buka = tokohTerbuka(x);
-      return `<button type="button" class="arca${buka ? "" : " gelap"}" data-t="${x.id}" data-s="${x.sisi}" aria-pressed="${x.id === t.id}" aria-label="${buka ? aman(x.nama) : "Locked Character"}" title="${buka ? aman(x.nama) : aman(I.terkunci)}"><img src="${gbr(x.gambar)}" alt="" loading="lazy" style="${gayaPotret(x)}${x.tutup && !sudahSelesai(x.tutup.sampaiBab) ? "-webkit-mask-image:linear-gradient(90deg,#000 56%,transparent 74%);mask-image:linear-gradient(90deg,#000 56%,transparent 74%)" : ""}"></button>`;
+      return `<button type="button" class="arca${buka ? "" : " gelap"}" data-t="${x.id}" data-s="${x.sisi}" aria-pressed="${x.id === tokohKini}" aria-label="${buka ? aman(x.nama) : "Locked Character"}" title="${buka ? aman(x.nama) : aman(I.terkunci)}"><img src="${gbr(x.gambar)}" alt="" loading="lazy" style="${gayaPotret(x)}${x.tutup && !sudahSelesai(x.tutup.sampaiBab) ? "-webkit-mask-image:linear-gradient(90deg,#000 56%,transparent 74%);mask-image:linear-gradient(90deg,#000 56%,transparent 74%)" : ""}"></button>`;
     }).join("");
     akar.dataset.sisi = t.sisi;
   }
@@ -463,7 +470,7 @@
   function renderRincian() {
     const b = BUKTI.find(x => x.id === pilih);
     $("#rincian").innerHTML = b
-      ? `<img src="${gbr(b.gambar)}" alt="${aman(b.judul)}"><div class="isi"><h3>${aman(b.judul)}</h3><p class="asal">Found In ${aman(tahun(b.bab))}</p><div class="pembatas"></div><p>${kaya(b.ringkas)}</p><button type="button" class="tombol emas" data-periksa>Examine</button></div>`
+      ? `<img src="${gbr(b.gambar)}" alt="${aman(b.judul)}"><div class="isi"><h3>${aman(b.judul)}</h3><p class="asal">Found In ${aman(tahun(b.bab))}</p><div class="pembatas"></div><p>${kaya(b.ringkas)}</p><button type="button" class="tombol" data-periksa>Examine</button></div>`
       : `<div class="isi hampa">${svg(LUKIS.remains)}<h3>Nothing Here Yet</h3><p>Everything you find in the story will be kept here.</p></div>`;
   }
   $("#saring-bukti").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) { saring = b.dataset.j; renderRemains(); $(`[data-j="${saring}"]`).focus(); } });
@@ -488,7 +495,7 @@
   }
   function kiriBukti(b, terbuka, keluar) {
     if (b.bentuk === "amplop" && !terbuka) return `<button type="button" class="amplop" data-b="amplop" aria-label="Open Envelope ${aman(b.judul)}"><img src="${gbr(b.gambar)}" alt=""></button>
-        ${b.luar ? `<p class="petunjuk luar">Written on the outer fold: “${kaya(b.luar)}”</p>` : ""}<div class="aksi"><button class="tombol emas" type="button" data-b="amplop">Break The Seal</button></div>`;
+        ${b.luar ? `<p class="petunjuk luar">Written on the outer fold: “${kaya(b.luar)}”</p>` : ""}<div class="aksi"><button class="tombol" type="button" data-b="amplop">Break The Seal</button></div>`;
     if (b.bentuk === "potret" || b.bentuk === "peta") return `<div class="pigura ${b.bentuk}"><div class="putar">
         <div class="sisi"><img src="${gbr(b.gambarPeriksa || b.gambar)}" alt="${aman(b.judul)}" data-b="zoom"></div>
         <div class="sisi blkg"><p>${kaya(b.balik || "")}</p></div></div></div>
@@ -604,15 +611,26 @@
   bidang.style.width = LP + "px"; bidang.style.height = TP + "px";
   /* Nama tempat hanya ditampilkan kalau tidak menimpa nama atau penanda lain. */
   let antre = 0;
-  const tataLabel = () => {
+  let ulangLabel = 0;
+  const tataLabel = lagi => {
     antre = 0;
+    /* Diukur sekali lagi setelah peta benar-benar diam, supaya ukuran ikon yang dipakai sudah ukuran akhirnya. */
+    clearTimeout(ulangLabel);
+    if (lagi !== "akhir") ulangLabel = setTimeout(() => { if (akar.dataset.layar === "borders") tataLabel("akhir"); }, 380);
     const batas = wPeta.getBoundingClientRect(), isi = [...$$(".titik,.ruang", bidang)], kotak = isi.map(b => $("i", b)).filter(Boolean).map(i => ({ b: i.parentNode, r: i.getBoundingClientRect() }));
     const pakai = $$(".legenda,.kompas,.alat-peta button,#keterangan-tempat", wPeta).filter(e => e.offsetWidth).map(e => e.getBoundingClientRect()), tabrak = (a, c, j) => a.left < c.right + j && a.right > c.left - j && a.top < c.bottom + j && a.bottom > c.top - j;
     const urut = isi.filter(b => !b.disabled).sort((a, c) => (c.getAttribute("aria-pressed") === "true") - (a.getAttribute("aria-pressed") === "true"));
     for (const b of [...urut, ...$$(".wilayah", bidang)]) {
-      const l = $("span", b), r = l.getBoundingClientRect();
-      const penuh = b.classList.contains("ruang") ? l.scrollWidth > l.clientWidth + 1 || r.height > b.getBoundingClientRect().height * .55
-        : r.left < batas.left + 14 || r.right > batas.right - 14 || r.top < batas.top + 14 || r.bottom > batas.bottom - 14 || pakai.some(p => tabrak(r, p, 3)) || kotak.some(k => k.b !== b && tabrak(r, k.r, 0));
+      const l = $("span", b);
+      /* Nama ditaruh di bawah titik. Kalau di situ bertabrakan, dicoba di atasnya, lalu disembunyikan. */
+      let r, penuh = true;
+      for (const atas of b.classList.contains("titik") ? [false, true] : [false]) {
+      l.classList.toggle("atas", atas);
+      r = l.getBoundingClientRect();
+      penuh = b.classList.contains("ruang") ? l.scrollWidth > l.clientWidth + 1 || r.height > b.getBoundingClientRect().height * .55
+        : r.left < batas.left + 14 || r.right > batas.right - 14 || r.top < batas.top + 14 || r.bottom > batas.bottom - 14 || pakai.some(p => tabrak(r, p, 3)) || kotak.some(k => k.b !== b && tabrak(r, k.r, 4));
+      if (!penuh) break;
+      }
       l.classList.toggle("tersembunyi", penuh);
       if (!penuh) pakai.push(r);
     }
@@ -681,36 +699,43 @@
   });
 
   /* ============ PEMBACA ============ */
+  /* Tulisan yang di dalam cerita memang tertulis di atas kertas, perkamen, atau plakat. */
+  const kelasTulis = (g, isi) => {
+    const [jenis, ...sisa] = g.trim().split(/\s+/);
+    return ["tulis", "t-" + jenis, ...sisa.map(x => /^(mahkota|haleth)$/.test(x) ? "segel-" + x : "tangan-" + x), isi.length > 300 ? "panjang" : ""].join(" ").trim();
+  };
   const urai = b => {
-    let n = -1, awal = true;
-    return b.teks.trim().split(/\n\s*\n/).map(p => {
-      p = p.trim();
-      const m = p.match(/^\[\[(bukti|lokasi|gambar):(.+?)\]\]$/);
+    let n = -1, awal = true, pembuka = true;
+    const P = b.teks.trim().split(/\n\s*\n/).map(p => p.trim());
+    return P.map((p, k) => {
+      const buka = p.match(/^\[\[kertas:([^\]]+)\]\]$/);
+      if (buka) return `<div class="${aman(kelasTulis(buka[1], P.slice(k + 1, P.indexOf("[[/kertas]]", k)).join(" ")))}">`;
+      if (p === "[[/kertas]]") return "</div>";
+      const m = p.match(/^\[\[(bukti|lokasi|tokoh|gambar):(.+?)\]\]$/);
       if (m) return m[1] === "gambar"
         ? `<div class="sisip" style="background-image:url('${gbr(m[2])}')"></div>`
         : `<i class="tanda" data-${m[1]}="${aman(m[2])}"></i>`;
       n++;
       if (/^###\s/.test(p)) { awal = true; return `<h4 data-n="${n}">${kaya(p.slice(4))}</h4>`; }
       if (/^(\*\s*\*\s*\*|-{3,})$/.test(p)) return `<p class="jeda" data-n="${n}">⁂</p>`;
-      let isi = kaya(p).replace(/\n/g, "<br>"), kls = "";
+      let isi = kaya(p).replace(/\n/g, "<br>").replace(/\[\[kertas:([^\]]+)\]\]([\s\S]*?)\[\[\/kertas\]\]/g, (_, g, t) => `<span class="${kelasTulis(g, t)}">${t}</span>`), kls = "";
       if (awal) {
         kls = ' class="awal"';
-        if (n === 0) isi = isi.replace(/^((?:<em>)?)([“"‘]?[^<\s&])/, '$1<span class="inisial">$2</span>');
+        if (pembuka) isi = isi.replace(/^((?:<em>)?)([“"‘]?[^<\s&])/, '$1<span class="inisial">$2</span>');
       }
-      awal = false;
+      awal = pembuka = false;
       return `<p${kls} data-n="${n}">${isi}</p>`;
     }).join("");
   };
   /* Goresan cakar di atas dan di bawah baris "Ash kept by". */
-  const cakar = `<svg class="cakar" viewBox="0 0 240 40" aria-hidden="true"><path d="M44.0 13.0L49.1 12.3L54.1 12.0L59.2 12.0L64.3 11.5L69.3 11.3L74.4 11.3L79.5 11.1L84.5 11.1L89.6 10.9L94.7 10.5L99.7 10.2L104.8 10.1L109.9 10.0L114.9 9.7L120.0 9.1L125.1 9.0L130.1 8.6L135.2 8.3L140.3 7.8L145.3 7.3L150.4 7.0L155.5 6.6L160.5 6.1L165.6 5.7L170.7 5.1L175.7 4.5L180.8 4.1L185.9 3.5L190.9 3.0L196.0 2.5L190.9 3.2L185.9 3.9L180.8 4.6L175.7 5.3L170.7 6.0L165.6 6.7L160.5 7.3L155.5 7.7L150.4 8.3L145.3 8.9L140.3 9.9L135.2 10.4L130.1 10.7L125.1 11.3L120.0 11.7L114.9 11.5L109.9 12.4L104.8 12.1L99.7 12.4L94.7 12.6L89.6 13.4L84.5 13.0L79.5 13.5L74.4 13.3L69.3 13.3L64.3 13.7L59.2 13.6L54.1 13.8L49.1 13.7zM10.0 23.5L17.2 22.4L24.4 22.1L31.6 21.6L38.8 21.3L46.0 20.6L53.2 20.6L60.4 20.1L67.6 20.1L74.8 19.3L82.0 19.4L89.2 19.1L96.4 18.4L103.6 18.2L110.8 17.7L118.0 17.4L125.2 17.0L132.4 16.3L139.6 16.0L146.8 15.2L154.0 14.9L161.2 14.3L168.4 13.8L175.6 13.3L182.8 12.7L190.0 11.9L197.2 11.4L204.4 10.8L211.6 10.2L218.8 9.6L226.0 9.0L218.8 10.0L211.6 10.8L204.4 11.8L197.2 12.7L190.0 13.2L182.8 14.2L175.6 15.3L168.4 15.7L161.2 16.8L154.0 17.1L146.8 18.0L139.6 18.2L132.4 19.7L125.2 19.5L118.0 20.0L110.8 20.7L103.6 21.9L96.4 22.3L89.2 22.0L82.0 23.1L74.8 23.4L67.6 23.5L60.4 23.8L53.2 23.6L46.0 24.4L38.8 24.3L31.6 24.6L24.4 23.8L17.2 24.2zM26.0 33.5L33.0 32.4L40.0 32.1L47.0 31.7L54.0 31.4L61.0 31.2L68.0 30.6L75.0 30.5L82.0 30.5L89.0 29.8L96.0 29.7L103.0 29.2L110.0 28.9L117.0 28.7L124.0 28.4L131.0 27.8L138.0 27.6L145.0 27.0L152.0 26.8L159.0 26.2L166.0 25.6L173.0 25.1L180.0 24.6L187.0 24.0L194.0 23.5L201.0 22.8L208.0 22.2L215.0 21.7L222.0 21.2L229.0 20.5L236.0 20.0L229.0 20.9L222.0 21.8L215.0 22.6L208.0 23.5L201.0 24.3L194.0 25.1L187.0 25.9L180.0 26.5L173.0 27.4L166.0 28.1L159.0 28.6L152.0 29.2L145.0 29.8L138.0 30.7L131.0 31.0L124.0 31.2L117.0 31.9L110.0 32.4L103.0 32.7L96.0 33.1L89.0 33.5L82.0 33.1L75.0 33.4L68.0 33.9L61.0 34.4L54.0 33.7L47.0 34.0L40.0 34.3L33.0 34.1zM82.0 38.5L86.3 38.0L90.7 37.9L95.0 37.8L99.3 37.8L103.7 37.9L108.0 37.7L112.3 37.7L116.7 37.5L121.0 37.5L125.3 37.5L129.7 37.3L134.0 37.2L138.3 36.9L142.7 36.7L147.0 36.6L151.3 36.4L155.7 36.1L160.0 35.8L164.3 35.5L168.7 35.1L173.0 34.8L177.3 34.4L181.7 34.0L186.0 33.6L190.3 33.2L194.7 32.7L199.0 32.3L203.3 31.9L207.7 31.4L212.0 31.0L207.7 31.6L203.3 32.2L199.0 32.9L194.7 33.4L190.3 33.8L186.0 34.5L181.7 34.9L177.3 35.6L173.0 35.9L168.7 36.2L164.3 36.6L160.0 37.3L155.7 37.5L151.3 37.8L147.0 38.4L142.7 38.5L138.3 38.6L134.0 38.6L129.7 38.8L125.3 38.9L121.0 39.1L116.7 39.0L112.3 39.5L108.0 39.4L103.7 39.2L99.3 39.4L95.0 39.4L90.7 39.1L86.3 39.0z"/></svg>`;
+  const cakar = `<svg class="cakar" viewBox="6 6 234 31" aria-hidden="true"><path d="M10.0 23.5L17.2 22.4L24.4 22.1L31.6 21.6L38.8 21.3L46.0 20.6L53.2 20.6L60.4 20.1L67.6 20.1L74.8 19.3L82.0 19.4L89.2 19.1L96.4 18.4L103.6 18.2L110.8 17.7L118.0 17.4L125.2 17.0L132.4 16.3L139.6 16.0L146.8 15.2L154.0 14.9L161.2 14.3L168.4 13.8L175.6 13.3L182.8 12.7L190.0 11.9L197.2 11.4L204.4 10.8L211.6 10.2L218.8 9.6L226.0 9.0L218.8 10.0L211.6 10.8L204.4 11.8L197.2 12.7L190.0 13.2L182.8 14.2L175.6 15.3L168.4 15.7L161.2 16.8L154.0 17.1L146.8 18.0L139.6 18.2L132.4 19.7L125.2 19.5L118.0 20.0L110.8 20.7L103.6 21.9L96.4 22.3L89.2 22.0L82.0 23.1L74.8 23.4L67.6 23.5L60.4 23.8L53.2 23.6L46.0 24.4L38.8 24.3L31.6 24.6L24.4 23.8L17.2 24.2zM26.0 33.5L33.0 32.4L40.0 32.1L47.0 31.7L54.0 31.4L61.0 31.2L68.0 30.6L75.0 30.5L82.0 30.5L89.0 29.8L96.0 29.7L103.0 29.2L110.0 28.9L117.0 28.7L124.0 28.4L131.0 27.8L138.0 27.6L145.0 27.0L152.0 26.8L159.0 26.2L166.0 25.6L173.0 25.1L180.0 24.6L187.0 24.0L194.0 23.5L201.0 22.8L208.0 22.2L215.0 21.7L222.0 21.2L229.0 20.5L236.0 20.0L229.0 20.9L222.0 21.8L215.0 22.6L208.0 23.5L201.0 24.3L194.0 25.1L187.0 25.9L180.0 26.5L173.0 27.4L166.0 28.1L159.0 28.6L152.0 29.2L145.0 29.8L138.0 30.7L131.0 31.0L124.0 31.2L117.0 31.9L110.0 32.4L103.0 32.7L96.0 33.1L89.0 33.5L82.0 33.1L75.0 33.4L68.0 33.9L61.0 34.4L54.0 33.7L47.0 34.0L40.0 34.3L33.0 34.1z"/></svg>`;
   const kepala = b => `<header class="kepala"><div class="lukis" style="background-image:url('${gbr(b.gambar)}')"></div><div class="tulisan">
       ${b.label !== b.judul ? `<p class="lbl">${aman(b.label)}</p>` : ""}<h3>${aman(b.judul)}</h3><p class="tgl">${aman(b.waktu)}</p><p class="tgl">${aman(b.tempat)}</p>${b.sudut ? `${cakar}<p class="sdt">${aman(b.sudut)}</p>${cakar.replace("cakar", "cakar bawah")}` : ""}</div></header>`;
   const penutup = i => {
     const n = BAB[i + 1];
-    return `<div class="akhir"><p>${n ? "This Ember Is Kept." : "The Last Ash Is Kept."}</p>${n
-      ? `<p class="besar">${aman(n.judul)}</p><button class="tombol emas" type="button" data-aksi="lanjut">Light ${aman(n.label)}</button>`
-      : `<p class="besar">${aman(K.judul)}</p><button class="tombol" type="button" data-aksi="arsip">${aman(I.arsip.nama)}</button>`}
-      <button class="tombol" type="button" data-aksi="daftar">${aman(I.daftarBab.nama)}</button></div>`;
+    return `<div class="akhir">${svg(LUKIS.embers)}<p class="besar">${aman(I.akhirBab)}</p>${n
+      ? `<button class="tombol" type="button" data-aksi="lanjut">Next Chapter</button><p class="nanti">${aman(n.label)}${n.label !== n.judul ? " · " + aman(n.judul) : ""}</p>`
+      : `<button class="tombol" type="button" data-aksi="daftar">${aman(I.daftarBab.arti)}</button><p class="nanti">${aman(K.judul)}</p>`}</div>`;
   };
 
   let babI = -1, mesin = null;
@@ -719,12 +744,14 @@
   function temukan(tanda) {
     let ada = false;
     for (const t of tanda) {
-      const j = t.dataset.bukti ? "bukti" : "lokasi", id = t.dataset[j];
+      const j = ["bukti", "tokoh", "lokasi"].find(x => t.dataset[x]), id = t.dataset[j];
+      if (j === "lokasi" && !K.kunciTempat) continue;
       if (data[j].includes(id)) continue;
-      const b = (j === "bukti" ? BUKTI : TEMPAT).find(x => x.id === id);
+      const b = ({ bukti: BUKTI, tokoh: TOKOH, lokasi: TEMPAT })[j].find(x => x.id === id);
       if (!b) continue;
       data[j].push(id); ada = true;
       if (j === "bukti") { Suara.efek("temuan", .4); kabar(`Kept In ${aman(I.arsip.nama)}: <b>${aman(b.judul)}</b>`, () => bukaBukti(id)); }
+      else if (j === "tokoh") kabar(`Met In ${aman(I.tokoh.nama)}: <b>${aman(b.nama)}</b>`, () => { location.hash = "#/keepers/" + id; });
       else kabar(`Unlocked In ${aman(I.peta.nama)}: <b>${aman(b.nama)}</b>`);
     }
     if (ada) simpan();
@@ -900,14 +927,15 @@
     constructor(i, par, diAkhir) {
       this.i = i;
       pg.innerHTML = `<div class="gulungan" tabindex="0"><article class="naskah kertas ketik">${kepala(BAB[i])}<div class="teks isi">${urai(BAB[i])}</div><div class="teks belum">${penutup(i)}</div></article></div>`;
-      this.g = $(".gulungan", pg); this.blok = [...$(".isi", pg).children]; this.akhir = $(".belum", pg);
+      this.g = $(".gulungan", pg); this.blok = [...$(".isi", pg).children].flatMap(x => x.matches("div.tulis") ? [...x.children] : [x]);
+      $$("div.tulis", pg).forEach(x => x.classList.add("belum")); this.akhir = $(".belum", pg);
       this.p = this.blok.filter(b => b.dataset.n !== undefined);
       this.kursor = document.createElement("span"); this.kursor.className = "kursor";
       this.blok.forEach(b => b.classList.add("belum"));
       this.b = 0; this.jeda = false; this.sisa = null;
       const mulai = diAkhir ? this.p.length : Math.min(par || 0, this.p.length - 1);
       const target = diAkhir ? this.blok.length : Math.max(0, this.blok.indexOf(this.p[mulai]));
-      while (this.b < target) this.blok[this.b++].classList.remove("belum");
+      while (this.b < target) this.tampak(this.blok[this.b++]);
       this.g.addEventListener("click", e => { if (e.target.closest("button") || String(getSelection())) return; this.langkah(1); });
       this.g.focus({ preventScroll: true });
       if (this.b) requestAnimationFrame(() => this.ikuti(this.blok[Math.min(this.b, this.blok.length - 1)], true));
@@ -916,10 +944,12 @@
       const putar = t => { this.raf = requestAnimationFrame(putar); this.detak(t); };
       this.raf = requestAnimationFrame(putar);
     }
+    /* Kertasnya ikut muncul begitu baris pertamanya mulai ditulis. */
+    tampak(e) { e.classList.remove("belum"); e.parentNode.classList.remove("belum"); }
     siapkan() {
       temukan(this.blok.slice(0, this.b).filter(b => b.classList.contains("tanda")));
       while (this.b < this.blok.length && !this.blok[this.b].dataset.n) {
-        const e = this.blok[this.b++]; e.classList.remove("belum");
+        const e = this.blok[this.b++]; this.tampak(e);
         if (e.classList.contains("tanda")) temukan([e]);
       }
       const e = this.blok[this.b];
@@ -927,7 +957,7 @@
         this.simpul = null; this.kursor.remove(); this.akhir.classList.remove("belum");
         this.ikuti(this.akhir); this.lapor(); tamat(); return;
       }
-      e.classList.remove("belum");
+      this.tampak(e);
       const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), n = [];
       while (w.nextNode()) n.push(w.currentNode);
       this.simpul = n.map(x => {
@@ -1167,7 +1197,7 @@
     if (layar === "baca") {
       i = babKe(+a);
       if (i < 0 || !babTerbuka(i)) {
-        if (i > 0) kabar(`${aman(I.terkunci)}. Selesaikan <b>${aman(BAB[i - 1].label)}</b> dulu.`);
+        if (i > 0) kabar(`${aman(I.terkunci)}. Finish <b>${aman(BAB[i - 1].label)}</b> First.`);
         history.replaceState(null, "", "#/embers"); layar = "embers"; 
       }
     }

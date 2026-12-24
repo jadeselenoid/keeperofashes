@@ -4,9 +4,15 @@
 
    Di dalam `teks`:
    - pisahkan paragraf dengan satu baris kosong
-   - *miring* untuk surat dan catatan, ### untuk subjudul
+   - *miring* untuk kata yang dimiringkan, ### untuk subjudul
+   - [[kertas:jenis tangan segel]] ... [[/kertas]] menaruh tulisan di atas bendanya, misalnya
+     [[kertas:catatan liora]]Isi catatannya.[[/kertas]]. Boleh di tengah paragraf, boleh juga
+     mengapit beberapa paragraf (penandanya di baris sendiri).
+     jenis  : catatan, surat, berkas, gulungan, maklumat, lipatan, plakat
+     tangan : liora, evangeline, oren, juru        segel (boleh kosong): mahkota, haleth
    - [[bukti:id]]    membuka benda dari data/evidence.js
-   - [[lokasi:id]]   membuka tempat dari data/locations.js
+   - [[tokoh:id]]    membuka tokoh dari data/characters.js, taruh di tempat pembaca bertemu dia
+   - [[lokasi:id]]   membuka tempat dari data/locations.js (hanya dipakai kalau kunciTempat di config.js true)
    - [[gambar:nama]] memasang assets/images/nama.webp di antara paragraf
    ============================================================ */
 window.KOA_CHAPTERS = [
@@ -14,7 +20,6 @@ window.KOA_CHAPTERS = [
     id: 0,
     label: "Prologue",
     judul: "Prologue",
-    bagian: "",
     waktu: "Malam yang tidak dicatat dalam penanggalan mana pun",
     tempat: "sebuah rumah yang tidak disebutkan letaknya",
     sudut: "Ash kept by someone who will not give her name",
@@ -261,7 +266,6 @@ Karena menunggu bukan sesuatu yang ia pilih setiap pagi. Pilihan itu sudah dibua
     id: 1,
     label: "Chapter 1",
     judul: "Anak yang Dititipkan",
-    bagian: "I",
     waktu: "Hari ketiga Musim Luruh, Tahun Perjanjian 1",
     tempat: "Dunhollow, Dataran Morrowyn, sampai Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -272,6 +276,8 @@ Karena menunggu bukan sesuatu yang ia pilih setiap pagi. Pilihan itu sudah dibua
     latar: "angin",
     teks: String.raw`
 Mereka memberinya mantel baru pada pagi keberangkatan, dan itulah yang membuat Liora tahu bahwa ia tidak akan pulang.
+
+[[tokoh:liora]]
 
 Mantel itu terlalu bagus. Kain luarnya rapat, jahitannya kecil-kecil, dan di bagian dalamnya ada lapisan bulu yang tidak pernah ia punya seumur hidupnya. Di desa, pakaian anak-anak diwariskan dari kakak ke adik sampai habis. Kalau seorang anak diberi sesuatu yang baru, itu berarti ada yang ingin anak itu kelihatan pantas di depan orang asing.
 
@@ -437,7 +443,7 @@ Dan ada pasal keempat belas.
 
 Pasal keempat belas tidak menyebut kata sandera sekali pun. Yang dipakai adalah kata jaminan, dan kata itu diulang empat kali dalam tiga kalimat, dan pada pengulangan yang keempat Liora mendengar namanya sendiri diselipkan di tengahnya, satu kali, dengan nada yang sama seperti ketika orang membacakan jumlah karung gandum.
 
-Di dalam pasal itu namanya ditulis lengkap, dan itu baru kedua kalinya seumur hidup Liora mendengar namanya disebut lengkap oleh orang asing. Liora Haleth, anak Garrick Haleth, dari Kaum Haleth di Dataran Morrowyn.
+Di dalam pasal itu namanya ditulis lengkap, dan itu baru kedua kalinya seumur hidup Liora mendengar namanya disebut lengkap oleh orang asing. [[kertas:berkas juru]]Liora Haleth, anak Garrick Haleth, dari Kaum Haleth di Dataran Morrowyn.[[/kertas]]
 
 [[bukti:perjanjian-vren]]
 
@@ -550,7 +556,6 @@ Keputusan itu bertahan sepuluh hari, dan itu pun hanya karena pada hari kesebela
     id: 2,
     label: "Chapter 2",
     judul: "Anjing Istana",
-    bagian: "I",
     waktu: "Musim Luruh sampai Musim Kelam, Tahun Perjanjian 1",
     tempat: "Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -561,6 +566,8 @@ Keputusan itu bertahan sepuluh hari, dan itu pun hanya karena pada hari kesebela
     latar: "lorong",
     teks: String.raw`
 Sepuluh hari pertama Liora habis untuk belajar menjadi tidak terlihat.
+
+[[tokoh:liora]]
 
 Itu bukan pekerjaan yang diberikan kepadanya. Tidak ada yang memberinya pekerjaan sama sekali, dan itulah masalahnya. Di desa, seorang anak sepuluh tahun punya daftar: air, kayu, kambing, adik. Di sini ia bangun pagi, berdiri di kamarnya, dan mendapati bahwa tidak ada hal di gedung sebesar ini yang menjadi urusannya.
 
@@ -612,6 +619,8 @@ Anak itu terus mengupas. Beberapa saat kemudian, tanpa mengangkat wajah, ia berb
 
 “Namaku Tam, omong-omong,” kata anak itu, lalu buru-buru menutup mulutnya karena ada pelayan tua yang lewat. “Sudah. Jangan ajak aku bicara lagi hari ini.”
 
+[[tokoh:tam]]
+
 Liora tidak pernah melupakan kalimat itu, meskipun butuh waktu lama sebelum ia benar-benar mengerti bagian utangnya.
 
 Pada hari kedelapan, seseorang menumpahkan sup ke lantai dapur, dan Liora yang disuruh membersihkannya. Ia membersihkannya. Supnya masih hangat dan baunya daging, dan ia bekerja sambil menahan air liurnya sendiri seperti orang menahan sesuatu yang memalukan.
@@ -660,7 +669,9 @@ Liora berhenti tanpa menyadari bahwa ia berhenti.
 
 Anak itu lebih kecil daripadanya. Delapan tahun, barangkali, kakinya belum sampai lantai. Gaunnya hitam dengan bordir perak di lengan, rambutnya dikepang satu dan diikat dengan pita yang warnanya tidak cocok dengan apa pun di ruangan itu, dan ia duduk di kursi sebesar itu seperti orang yang sedang bosan di gerbong kereta.
 
-Di dalam Perjanjian Vren, nama anak itu tertulis satu kali, di pasal yang menyebutkan siapa yang memegang jaminan: Evangeline Veyra, pewaris takhta Caelrath. Sebelas hari sebelumnya, ketika nama itu dibacakan di aula, Liora mengira nama sepanjang itu pasti milik orang dewasa.
+Di dalam Perjanjian Vren, nama anak itu tertulis satu kali, di pasal yang menyebutkan siapa yang memegang jaminan: [[kertas:berkas juru]]Evangeline Veyra, pewaris takhta Caelrath.[[/kertas]] Sebelas hari sebelumnya, ketika nama itu dibacakan di aula, Liora mengira nama sepanjang itu pasti milik orang dewasa.
+
+[[tokoh:evangeline]]
 
 Semua orang dewasa di ruangan itu berdiri. Hanya anak itu yang duduk.
 
@@ -774,9 +785,13 @@ Batu di ruangan itu dingin dan tidak rata.
 
 Vera datang pada jam keempat.
 
+[[tokoh:vera]]
+
 Ia tidak berbicara. Ia hanya lewat, dengan langkah orang yang memang punya urusan di sayap itu, dan di tangannya ada cangkir tanah liat. Ia memperlambat langkah ketika melewati Liora, dan cangkir itu turun beberapa jari.
 
 “Nyonya Harwen melarang,” kata sebuah suara dari ujung ruangan.
+
+[[tokoh:harwen]]
 
 Salah seorang pengawal. Ia tidak bergerak dari tempatnya berdiri, dan nadanya bukan nada mengancam. Ia hanya menyebutkan keadaan.
 
@@ -865,7 +880,6 @@ Butuh seratus tahun bagi Liora untuk mengerti mengapa.
     id: 3,
     label: "Chapter 3",
     judul: "Yang Terjadi pada Sandera Sebelumnya",
-    bagian: "I",
     waktu: "Musim Luruh sampai Musim Kelam, Tahun Perjanjian 1",
     tempat: "Lorong Dapur, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -879,9 +893,13 @@ Panggilan pertama datang empat hari sesudah hukuman itu.
 
 Seorang pelayan menjemputnya pagi-pagi dan tidak menjelaskan apa pun, dan Liora sudah belajar untuk tidak bertanya. Mereka naik ke lantai yang sama seperti waktu itu, tetapi tidak ke ruang berkubah. Mereka berhenti di depan sebuah pintu yang lebih kecil, dan pelayan itu mengetuk dua kali, lalu mundur dan meninggalkannya sendirian di koridor.
 
+[[tokoh:liora]]
+
 “Masuk,” kata suara di dalam.
 
 Ruangan itu penuh buku. Bukan tersusun di rak seperti yang Liora bayangkan tentang ruangan penuh buku, melainkan bertumpuk di lantai, di kursi, di jendela, dengan kertas-kertas lepas terselip di antaranya. Di tengah ruangan ada meja rendah, dan di belakang meja itu Tuan Putri duduk bersila di atas bantal, sedang membaca sesuatu yang lebar dan tua.
+
+[[tokoh:evangeline]]
 
 [[lokasi:ruang-buku]]
 
@@ -969,7 +987,7 @@ Liora memandangi halaman itu. Deretan tanda yang tidak berarti apa-apa, dua pulu
 
 Maka Liora belajar membaca di lantai ruangan itu, satu baris sehari, dengan arang dan papan, sambil menunggu disuruh.
 
-Pada minggu-minggu pertama ia melakukannya karena takut pada taman yang berangin. Pada bulan kedua ia melakukannya karena huruf-huruf itu mulai menempel satu sama lain dan membentuk kata, dan kata pertama yang berhasil ia baca sendiri, tanpa bantuan, adalah kata yang tertulis di punggung buku itu: *Caelrath*.
+Pada minggu-minggu pertama ia melakukannya karena takut pada taman yang berangin. Pada bulan kedua ia melakukannya karena huruf-huruf itu mulai menempel satu sama lain dan membentuk kata, dan kata pertama yang berhasil ia baca sendiri, tanpa bantuan, adalah kata yang tertulis di punggung buku itu: [[kertas:plakat]]*Caelrath*.[[/kertas]]
 
 Ia membacanya keras-keras. Tuan Putri tidak memujinya, tidak mengangkat kepala, dan tidak mengatakan apa pun selama sisa sore itu.
 
@@ -1011,6 +1029,8 @@ Di dapur bawah ia mulai punya tempat. Tidak ada yang menyukainya di sana. Ia han
 
 Tam, anak laki-laki yang mengisi ember, juga ada di sana.
 
+[[tokoh:tam]]
+
 Umurnya dua tahun lebih tua daripada Liora, tingginya sama, dan ia sudah empat tahun bekerja di dapur bawah, yang berarti ia masuk ke gedung itu pada umur delapan tahun. Ibunya mencuci di sayap selatan. Ayahnya tidak pernah disebut, dan Liora tidak pernah bertanya, karena di dapur bawah ada aturan tidak tertulis bahwa orang tidak menanyakan siapa pun yang tidak disebutkan lebih dulu.
 
 Pada hari keempat Liora bekerja di dapur, Tam mengajaknya bicara lebih dulu. “Kalau kau angkat karung begitu, punggungmu habis dalam setahun. Tekuk lututmu.”
@@ -1028,6 +1048,8 @@ Pada malam ketujuh belas Musim Luruh Tahun Perjanjian 10, Tam berumur dua puluh 
 Itu satu-satunya keputusan di dalam seluruh urusan itu yang membuat Liora Haleth bersyukur, dan ia memerlukan waktu seratus tahun untuk menyadari siapa yang membuatnya.
 
 Vera, perempuan berwajah lelah yang dulu mengantarnya ke kamar, sudah bekerja di istana itu lebih lama daripada yang mau ia hitung. Ia tidak ramah, tetapi ia menjelaskan hal-hal yang tidak dijelaskan orang lain, biasanya sambil mengerjakan sesuatu yang lain dan tanpa menoleh.
+
+[[tokoh:vera]]
 
 [[gambar:ruang-buku]]
 
@@ -1192,7 +1214,6 @@ Tuan Putri hanya tidak ingin mainannya rusak sebelum ia bosan.
     id: 4,
     label: "Chapter 4",
     judul: "Pengiring Tuan Putri",
-    bagian: "I",
     waktu: "Musim Tunas, Tahun Perjanjian 4",
     tempat: "Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -1204,7 +1225,11 @@ Tuan Putri hanya tidak ingin mainannya rusak sebelum ia bosan.
     teks: String.raw`
 Pengumumannya dibacakan Nyonya Harwen di dapur bawah, bukan di aula, dan itu sudah mengatakan banyak hal.
 
+[[tokoh:harwen]]
+
 “Mulai hari ini, jaminan Haleth menjadi pengiring pribadi Tuan Putri,” katanya kepada ruangan yang penuh pelayan manusia. “Kamarnya dipindah ke lantai empat. Tugasnya ditentukan langsung oleh Tuan Putri, dan tidak ada satu pun dari kalian yang boleh menyuruhnya mengerjakan apa pun lagi.”
+
+[[tokoh:evangeline]]
 
 [[bukti:maklumat-pengiring]]
 
@@ -1215,6 +1240,8 @@ Lalu seseorang mendengus.
 “Peliharaan resmi,” katanya. “Selamat.”
 
 Beberapa orang tertawa. Tam, yang sedang mengisi ember di sudut, tidak tertawa. Ia melihat Liora sekilas, lalu menunduk lagi ke embernya, dan di wajahnya ada sesuatu yang membuat Liora tidak yakin apakah itu iri atau kasihan.
+
+[[tokoh:liora]]
 
 Di istana, kabar itu menempuh jalannya sendiri. Pada sore hari, Liora sudah mendengar tiga versi: bahwa Tuan Putri bosan dan ingin mainan baru, bahwa Tuan Putri kalah bertaruh dengan seseorang, dan bahwa Tuan Putri memang sejak awal meminta sandera itu secara pribadi, dan bahwa permintaan itulah sebabnya Caelrath memilih anak sepuluh tahun, bukan orang dewasa.
 
@@ -1231,6 +1258,8 @@ Tidak ada yang kasar kepadanya. Justru itu yang paling tidak enak. Mereka mengge
 Ia menghabiskan makanannya, mencuci mangkuknya sendiri, dan tidak kembali ke meja itu selama enam tahun berikutnya.
 
 Vera yang membantunya pindah.
+
+[[tokoh:vera]]
 
 Barang Liora tidak banyak, hanya mantel, satu stel pakaian ganti, dan dua utas tali bersimpul yang tidak ia tunjukkan kepada siapa pun. Mereka menaiki tangga pelayan sampai lantai empat, dan Vera berhenti dua kali untuk mengatur napas, dan Liora berpura-pura tidak memperhatikan.
 
@@ -1475,7 +1504,6 @@ Kesimpulan itu bertahan hampir seratus tahun, dan selama sembilan puluh sembilan
     id: 5,
     label: "Chapter 5",
     judul: "Bangsawan yang Hilang",
-    bagian: "I",
     waktu: "Musim Terang sampai akhir Musim Kelam, Tahun Perjanjian 4",
     tempat: "Aula Jamuan, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -1486,6 +1514,10 @@ Kesimpulan itu bertahan hampir seratus tahun, dan selama sembilan puluh sembilan
     latar: "lorong",
     teks: String.raw`
 Tiga tahun kemudian, Liora sudah lebih tinggi daripada Tuan Putri, dan itu satu-satunya kemenangan yang ia punya.
+
+[[tokoh:liora]]
+
+[[tokoh:evangeline]]
 
 [[lokasi:aula-jamuan]]
 
@@ -1529,6 +1561,8 @@ Yang berubah pada tahun ketiga bukan hanya tingginya.
 
 Vera yang pertama kali mengatakannya, dengan cara yang paling tidak enak, yaitu dengan cara praktis.
 
+[[tokoh:vera]]
+
 “Bawaanmu mulai keras,” katanya suatu pagi, sambil melipat kain. “Baumu.”
 
 “Aku mandi.”
@@ -1571,7 +1605,7 @@ Pada hari kedua belas, ada kotak tinta yang harus diantar ke ruang kerja lantai 
 
 Ia lewat koridor lantai tiga.
 
-Seratus tahun kemudian, di ruang arsip yang terbakar itu, ia menemukan selembar kertas berisi jadwal itu dengan tulisan tangan yang ia kenal, dan di pinggirnya ada satu baris yang ditulis belakangan dengan tinta berbeda: *Dia tetap lewat sana. Tentu saja dia tetap lewat sana.*
+Seratus tahun kemudian, di ruang arsip yang terbakar itu, ia menemukan selembar kertas berisi jadwal itu dengan tulisan tangan yang ia kenal, dan di pinggirnya ada satu baris yang ditulis belakangan dengan tinta berbeda: [[kertas:catatan evangeline]]*Dia tetap lewat sana. Tentu saja dia tetap lewat sana.*[[/kertas]]
 
 [[bukti:jadwal-pengiring]]
 
@@ -1624,6 +1658,8 @@ Casimir Dren duduk di kursi, wajahnya sudah bersih, dan luka di pipinya sudah me
 [[gambar:istana]]
 
 Nyonya Harwen membacakan laporannya. Di dalam laporan itu tidak ada satu kalimat pun tentang ruang simpan, tentang tangan di rahang, atau tentang kata mencicipi. Yang ada hanya: jaminan Haleth menyerang seorang bangsawan Wangsa Dren dengan benda tumpul di koridor lantai tiga, tanpa provokasi yang dapat dibuktikan.
+
+[[tokoh:harwen]]
 
 Tuan Putri duduk di kursinya yang terlalu besar, kakinya masih belum sampai lantai, dan mendengarkan semuanya tanpa ekspresi.
 
@@ -1738,7 +1774,6 @@ Dirinya sendiri, dalam urusan itu, hanyalah kendi tembaga.
     id: 6,
     label: "Chapter 6",
     judul: "Dongeng tentang Abu",
-    bagian: "I",
     waktu: "Malam badai Musim Kelam, Tahun Perjanjian 4",
     tempat: "Kamar Tuan Putri, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -1756,11 +1791,15 @@ Di istana ini, salju turun dan tidak ada yang berubah. Tidak ada perapian tambah
 
 Liora menghabiskan musim dingin keempatnya dengan dua lapis pakaian, tangan yang pecah-pecah, dan kemarahan yang sudah berubah bentuk.
 
+[[tokoh:liora]]
+
 Kemarahan tahun pertama adalah kemarahan yang ingin memukul sesuatu. Kemarahan tahun keempat lebih rapi. Ia mengerjakan tugasnya dengan baik, menjawab seperlunya, dan menyimpan hitungan di kepalanya: berapa hari sejak ia di sini, berapa kali ia dipanggil anjing hari itu, berapa bulan lagi sampai musim semi.
 
 Pada minggu kedua musim itu, atap gudang samping bocor.
 
 Liora mengetahuinya sebelum siapa pun di lantai atas, karena ia lewat halaman belakang setiap pagi dan karena bunyi air yang jatuh ke kayu berbeda dari bunyi air yang jatuh ke batu. Ia melaporkannya kepada Nyonya Harwen, yang mencatatnya, dan catatan itu masuk ke dalam daftar perbaikan yang akan dikerjakan pada musim semi, karena tukang kayu istana tidak bekerja di luar gedung pada Musim Kelam.
+
+[[tokoh:harwen]]
 
 Di dalam gudang samping itu ada enam karung tepung dan empat karung kacang kering, yang merupakan seluruh jatah dapur bawah untuk dua bulan berikutnya.
 
@@ -1771,6 +1810,8 @@ Ia mengerjakannya pada jam kosong, dengan papan sisa dari tumpukan kayu bakar da
 Nyonya Harwen tidak pernah menyebutkannya.
 
 Tam yang menyebutkannya, empat hari kemudian, di tangga dapur, dengan wajah yang tidak bisa dibaca.
+
+[[tokoh:tam]]
 
 “Tepungnya selamat,” katanya.
 
@@ -1797,6 +1838,8 @@ Itu kalimat yang paling mendekati terima kasih yang pernah Liora terima di gedun
 Pada malam badai di pertengahan musim, hitungan itu terganggu.
 
 Angin datang dari arah timur dan membawa salju yang menempel di jendela seperti pasir. Di lantai empat, bunyi anginnya seperti seseorang yang terus-menerus menggeser perabot berat di lantai atas. Liora sedang di ruangan penuh buku, duduk di lantai di tempat biasanya, menunggu disuruh, dan Tuan Putri sedang mengerjakan sesuatu yang sudah tiga malam ia kerjakan tanpa pernah menjelaskan apa.
+
+[[tokoh:evangeline]]
 
 [[lokasi:kamar-tuan-putri]]
 
@@ -2083,7 +2126,6 @@ Kalimat itu tetap ia ingat, kata per kata.
     id: 7,
     label: "Chapter 7",
     judul: "Selimut dari Gudang",
-    bagian: "I",
     waktu: "Musim Kelam, Tahun Perjanjian 4",
     tempat: "Kamar Lantai Empat dan Gudang Bawah, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -2099,7 +2141,11 @@ Bukan hilang seperti yang diceritakan Vera dulu. Hilang yang biasa: demam, batuk
 
 Tam termasuk yang batuk.
 
+[[tokoh:tam]]
+
 Liora menemukannya di tangga dapur, duduk di anak tangga keempat dengan ember di antara kedua kakinya, menunggu napasnya kembali.
+
+[[tokoh:liora]]
 
 “Kau harus tidur,” kata Liora.
 
@@ -2113,7 +2159,9 @@ Liora tetap membawa ember itu sampai ke atas, dan Tam tetap kena marah, dan kedu
 
 Musim Kelam di Vaernholm dikerjakan oleh orang-orang yang tidak punya nama di dalam buku mana pun kecuali buku Nyonya Harwen, dan di dalam buku itu mereka ditulis menurut pekerjaannya, bukan menurut namanya.
 
-Liora sudah pernah melihat halaman itu satu kali, dari jarak dua langkah, ketika kotak tintanya diletakkan terlalu dekat. *Dapur bawah, enam. Cuci, empat. Perapian lantai dua sampai empat, tiga.* Angka-angka itu berubah setiap minggu, dan yang berubah hanya angkanya.
+[[tokoh:harwen]]
+
+Liora sudah pernah melihat halaman itu satu kali, dari jarak dua langkah, ketika kotak tintanya diletakkan terlalu dekat. [[kertas:berkas juru]]*Dapur bawah, enam. Cuci, empat. Perapian lantai dua sampai empat, tiga.*[[/kertas]] Angka-angka itu berubah setiap minggu, dan yang berubah hanya angkanya.
 
 Pada minggu kedua Musim Kelam, angka dapur bawah menjadi lima, dan tidak ada satu orang pun yang menjelaskan ke mana yang keenam pergi.
 
@@ -2152,6 +2200,8 @@ Ada alasan praktis untuk itu. Pertama, sandera yang sakit adalah sandera yang me
 Selama empat hari ia berhasil.
 
 Ia bangun di lonceng kedua. Ia membawa kotak tinta ke empat ruangan. Ia berdiri di sisi kanan, setengah langkah di belakang, mencicipi air, dan menghitung pohon di taman ketika disuruh. Ia melakukan semuanya dengan rapi, dan satu-satunya hal yang ia kurangi adalah bicara, dan tidak ada seorang pun di istana itu yang akan mengeluh karena anjing Tuan Putri lebih sedikit bicara.
+
+[[tokoh:evangeline]]
 
 Hari keempat hampir mengacaukan segalanya.
 
@@ -2218,6 +2268,8 @@ Sapu tangan itu bersih, disetrika, dan di salah satu sudutnya ada huruf yang dij
 Liora tidak menjawab.
 
 “Lima, kalau saya menghitung dari hari Anda berhenti menjawab Nyonya Harwen dengan kalimat penuh,” kata Lucan Ferrant. “Empat, kalau dari hari Anda mulai memegang pagar tangga dengan dua jari. Saya tidak akan menuliskannya di mana pun. Saya hanya ingin Anda tahu bahwa di rumah ini, hal yang Anda kira tidak dilihat siapa pun biasanya dilihat oleh orang yang tidak menulis apa-apa.”
+
+[[tokoh:lucan]]
 
 [[gambar:dapur]]
 
@@ -2366,7 +2418,6 @@ Ia mencucinya dengan air dan abu, seperti di Dunhollow.
     id: 8,
     label: "Chapter 8",
     judul: "Malam di Bawah Istana",
-    bagian: "I",
     waktu: "Malam Musim Tunas, Tahun Perjanjian 5",
     tempat: "Ruang Bawah, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -2378,11 +2429,15 @@ Ia mencucinya dengan air dan abu, seperti di Dunhollow.
     teks: String.raw`
 Musim semi tahun kelima datang terlambat, dan ketika akhirnya datang, tubuh Liora ikut berubah bersamanya dengan cara yang tidak ia mengerti sama sekali.
 
+[[tokoh:liora]]
+
 Mulanya ia mengira itu demam lagi. Gejalanya mirip: punggung pegal, tidur yang tidak menyembuhkan, dan rasa dingin yang muncul-hilang sendiri. Tetapi demam membuat orang lemas, dan ini kebalikannya. Ia tidak bisa duduk diam. Kakinya ingin berjalan sepanjang waktu, dan ketika ia berjalan, ia ingin berlari, dan ketika seseorang di koridor berbicara terlalu dekat dengan telinganya, ada sesuatu di dalam dadanya yang menyarankan agar orang itu dihentikan.
 
 Penciumannya juga berubah. Bukan menjadi lebih tajam, karena penciumannya sudah tajam sejak lahir. Menjadi lebih jelas. Ia mulai bisa membedakan bau orang yang sedang takut dari bau orang yang sedang berbohong, dan ia mulai menyadari bahwa di istana ini, kedua bau itu ada di hampir setiap ruangan.
 
 Ia bertanya kepada Vera, dengan cara yang paling tidak langsung yang bisa ia susun.
+
+[[tokoh:vera]]
 
 “Vera, kalau anak di sini umur empat belas, biasanya kenapa?”
 
@@ -2423,6 +2478,8 @@ Cocok.
 Ia duduk di lantai ruangan itu dengan papan tulis di pangkuannya dan merasakan sesuatu yang kemudian ia kenali sebagai kemarahan yang tidak punya sasaran, karena yang membuatnya harus menghitung bulan dari buku pertanian bukan siapa pun di dalam gedung itu, melainkan sebuah perjanjian yang ditandatangani oleh ayahnya sendiri.
 
 “Kau menyalin almanak,” kata Tuan Putri pada sore keempat, tanpa mengangkat kepala.
+
+[[tokoh:evangeline]]
 
 “Iya.”
 
@@ -2572,6 +2629,8 @@ Liora merasakan panas naik ke telinganya.
 
 “Nama lengkapmu tidak boleh dipakai sembarangan. Nyonya Harwen bilang begitu di minggu pertamaku.”
 
+[[tokoh:harwen]]
+
 “Nyonya Harwen bilang banyak hal.” Ia menggeser palang pintu. “Dan kau tetap akan salah menyebutnya seumur hidupmu, jadi tidak ada gunanya aku marah.”
 
 Itu bukan izin. Liora tahu itu bukan izin, karena anak itu tidak pernah memberikan izin untuk apa pun.
@@ -2633,7 +2692,6 @@ Tetapi setiap pagi sesudah malam-malam itu, selalu ada kendi berisi air yang pen
     id: 9,
     label: "Chapter 9",
     judul: "Orang yang Dipercaya Tuan Putri",
-    bagian: "I",
     waktu: "Musim Terang, Tahun Perjanjian 7",
     tempat: "Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -2645,11 +2703,17 @@ Tetapi setiap pagi sesudah malam-malam itu, selalu ada kendi berisi air yang pen
     teks: String.raw`
 Pada tahun ketujuh, Liora enam belas tahun dan sudah tidak ada yang mencoba memeriksa giginya.
 
+[[tokoh:liora]]
+
 Ia tumbuh menjadi orang yang di Dunhollow akan disebut berguna: tinggi, bahunya lebar untuk perempuan seusianya, dan punya kebiasaan berdiri diam yang membuat orang lupa ada yang berdiri di situ. Di istana, perubahan itu diperlakukan sebagai urusan inventaris. Pakaiannya diganti dua kali, kamarnya tetap sama, dan sebutannya tidak pernah berubah sama sekali.
 
 Tuan Putri empat belas tahun pada tahun itu, dan sudah duduk di dewan.
 
+[[tokoh:evangeline]]
+
 Itu perubahan yang lebih penting. Dulu ia dipanggil ke dewan untuk duduk diam di kursi yang disediakan untuk anak wangsa, supaya dewan bisa mengatakan bahwa takhta hadir. Sekarang ia berbicara, dan Liora bisa mengukur hasilnya dari hal-hal kecil: berapa lama orang berdiri di koridor setelah rapat, siapa yang menghindari siapa di jamuan, dan seberapa sering Nyonya Harwen datang ke ruangan penuh buku dengan buku catatan yang sudah terbuka.
+
+[[tokoh:harwen]]
 
 Pengiring tidak dibawa ke dewan, sehingga selama dua tahun pekerjaan Liora pada hari rapat adalah berdiri di koridor luar, di sebelah kanan pintu, dengan kotak tinta yang tidak akan dibuka, selama tiga sampai lima jam.
 
@@ -2673,9 +2737,13 @@ Ia baru mengerti jauh kemudian bahwa keluhan itu selalu datang pada hitungan yan
 
 Pada awal musim gugur tahun itu, Lucan Ferrant kembali ke Vaernholm.
 
+[[tokoh:lucan]]
+
 Liora hanya pernah berbicara dengannya satu kali, di tangga lantai tiga, dan sapu tangannya sudah ia kembalikan. Tidak lama sesudah itu laki-laki tersebut dikirim ke timur. Sekarang, dalam seminggu, namanya disebut di dapur bawah dengan cara yang tidak pernah dipakai untuk bangsawan mana pun.
 
 “Ferrant itu bukan wangsa,” kata Vera, dan di dalam suaranya ada sesuatu yang mirip persetujuan, yang dalam tujuh tahun belum pernah Liora dengar dari perempuan itu mengenai siapa pun di lantai atas. “Nenek moyangnya pandai besi. Betul-betul pandai besi, bukan pandai besi yang punya tanah.”
+
+[[tokoh:vera]]
 
 “Lalu kenapa dia di dewan?”
 
@@ -2906,7 +2974,6 @@ Ia benar soal itu. Itulah satu-satunya bagian yang benar.
     id: 10,
     label: "Chapter 10",
     judul: "Nyawa yang Dihitung",
-    bagian: "I",
     waktu: "Akhir Musim Terang sampai Musim Luruh, Tahun Perjanjian 10",
     tempat: "Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -2918,6 +2985,8 @@ Ia benar soal itu. Itulah satu-satunya bagian yang benar.
     teks: String.raw`
 Kabar itu sampai ke Vaernholm pada hari ketujuh puluh delapan Musim Terang tahun kesepuluh, dan Liora mengetahuinya dari cara orang berhenti berbicara ketika ia masuk ke dapur bawah.
 
+[[tokoh:liora]]
+
 Dua vampir ditemukan mati di sisi utara Sungai Vren. Keduanya pemburu, keduanya dari wangsa kecil di perbatasan, dan keduanya mati dengan luka yang bentuknya tidak bisa dibuat oleh pisau, pedang, atau tombak.
 
 [[lokasi:utara-vren]]
@@ -2926,17 +2995,23 @@ Luka cakar. Empat garis, dalam, dari bahu ke pinggang.
 
 “Jangan ke lantai atas hari ini,” kata Vera, tanpa menoleh dari tungku. “Kalau dipanggil, pergi. Kalau tidak dipanggil, jangan.”
 
+[[tokoh:vera]]
+
 “Aku pengiring. Aku harus...”
 
 “Kau harus hidup sampai besok. Itu dulu.”
 
 Tam tidak bicara dengannya sama sekali hari itu. Bukan karena marah. Liora melihatnya di tangga dan Tam melihat ke arahnya, lalu melihat ke arah pelayan lain yang sedang memperhatikan mereka berdua, lalu mengangkat ember dan pergi. Pada sore hari, ketika koridor sudah sepi, Tam melewatinya dan berbicara tanpa menoleh, cepat, dengan suara yang hampir tidak ada.
 
+[[tokoh:tam]]
+
 “Dapur disuruh mencatat kalau kau mengambil makanan.”
 
 Lalu ia terus berjalan.
 
 Perintah semacam itu tidak pernah dikeluarkan untuk siapa pun di dapur bawah selama sembilan tahun, dan Liora mengetahui hal itu karena ia sendiri yang menghafal isi halaman inventaris makanan pada tahun ketiganya, dari jarak dua langkah, ketika kotak tintanya diletakkan terlalu dekat dengan buku Nyonya Harwen.
+
+[[tokoh:harwen]]
 
 Liora berdiri di koridor itu beberapa saat, dan baru pada sore itu, sesudah sembilan tahun, ia benar-benar merasakan bentuk tempat ini. Selama ini ia mengira dirinya hidup di sebuah gedung yang tidak menyukainya. Sore itu ia mengerti bahwa ia hidup di dalam sebuah perhitungan, dan bahwa angka-angkanya tidak pernah berhenti dihitung ulang.
 
@@ -2969,6 +3044,8 @@ Ia tidak pernah mengatakannya kepada siapa pun di Dunhollow juga, sesudah ia pul
 Dewan bersidang keesokan paginya.
 
 Ia tahu karena ia yang membawa kotak tinta ke pintu ruang dewan, dan karena di depan pintu itu Tuan Putri berhenti dan mengambil kotak itu dari tangannya, yang tidak pernah terjadi sebelumnya.
+
+[[tokoh:evangeline]]
 
 “Tunggu di sini,” katanya.
 
@@ -3035,6 +3112,8 @@ Yang pertama berbicara panjang adalah seseorang dari wangsa perbatasan, dan isin
 Ada suara-suara setuju. Liora menghitungnya tanpa bisa menahan diri: enam, mungkin tujuh, dari sekitar dua belas yang ada di dalam.
 
 Lalu suara Lucan Ferrant, tenang dan jelas.
+
+[[tokoh:lucan]]
 
 “Sebelum pasal dijalankan, boleh saya tanyakan satu hal yang membosankan? Apakah ada yang sudah mengukur lukanya?”
 
@@ -3199,7 +3278,6 @@ Tetapi pada minggu keempat, yang membicarakannya tidak melakukannya di ruang dew
     id: 11,
     label: "Chapter 11",
     judul: "Satu Malam untuk Memutuskan",
-    bagian: "I",
     waktu: "Malam keenam belas Musim Luruh, Tahun Perjanjian 10",
     tempat: "Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -3212,6 +3290,10 @@ Tetapi pada minggu keempat, yang membicarakannya tidak melakukannya di ruang dew
 Bukti itu muncul pada hari kedua puluh enam sesudah sidang.
 
 Liora mendengarnya dari Vera, yang mendengarnya dari juru tulis yang mabuk, yang seharusnya tidak bicara: sepotong kain ditemukan tersangkut di semak di utara Vren, dua puluh langkah dari tempat kedua pemburu itu mati. Kain tenun kasar. Pola garis ganda di pinggirannya.
+
+[[tokoh:vera]]
+
+[[tokoh:liora]]
 
 [[bukti:kain-garis-ganda]]
 
@@ -3261,6 +3343,8 @@ Ia baru mengetahuinya seratus tahun kemudian, di ruang arsip yang sama, dari seb
 
 Tuan Putri tidak memanggilnya hari itu.
 
+[[tokoh:evangeline]]
+
 Itu yang pertama kali membuat Liora tahu bahwa keadaannya berubah. Dalam sembilan tahun, panggilan itu tidak pernah absen dua hari berturut-turut, bahkan pada hari-hari ketika Tuan Putri sedang tidak mau bicara dengan siapa pun dan hanya menyuruhnya duduk di lantai. Hari itu tidak ada panggilan. Hari berikutnya juga tidak.
 
 Pada malam hari kedua puluh delapan, Vaernholm tidak tidur.
@@ -3268,6 +3352,8 @@ Pada malam hari kedua puluh delapan, Vaernholm tidak tidur.
 Liora menghitung pintu-pintu yang dibanting malam itu. Sebelas. Di sebuah gedung tempat tidak ada seorang pun yang membanting pintu, sebelas adalah angka yang sangat besar.
 
 Sore sebelumnya, Nyonya Harwen memanggilnya ke ruang kain.
+
+[[tokoh:harwen]]
 
 Itu sendiri sudah ganjil, karena dalam sembilan tahun Liora hanya dua kali dipanggil ke ruang tersebut, dan kedua kali itu untuk diberi pakaian pengiring yang baru ketika pakaian yang lama sudah tidak muat.
 
@@ -3460,7 +3546,6 @@ Ia tidak pernah sempat mengucapkannya.
     id: 12,
     label: "Chapter 12",
     judul: "Pergi dan Jangan Kembali",
-    bagian: "I",
     waktu: "Malam ketujuh belas Musim Luruh, Tahun Perjanjian 10",
     tempat: "Aula Besar dan Pelataran Dalam, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -3476,9 +3561,13 @@ Lonceng kedua berbunyi seperti biasa. Air di kendinya masih setengah. Di luar, d
 
 Tidak ada yang memanggilnya sepanjang hari itu. Ketika gelap turun, Liora mencuci muka, memakai pakaian yang paling tidak lusuh di antara dua stel yang ia punya, dan menyisir rambutnya dengan jari.
 
+[[tokoh:liora]]
+
 Lalu ia duduk di tepi ranjang dan menunggu dijemput, dan sambil menunggu ia melipat selimut kuda itu dan meletakkannya kembali di kaki ranjang, rapi, karena ia tidak ingin kamar itu ditemukan berantakan oleh siapa pun yang datang sesudahnya.
 
 Nyonya Harwen yang datang, bersama dua pengawal.
+
+[[tokoh:harwen]]
 
 “Ikut,” katanya.
 
@@ -3487,6 +3576,8 @@ Di aula, jamuan sudah selesai dan meja-meja sudah digeser ke dinding.
 Mereka semua ada di sana. Dewan, hampir lengkap. Wangsa perbatasan, enam orang, berdiri di sisi kiri dengan pakaian berkabung yang masih baru. Bangsawan-bangsawan yang biasanya tidak pernah datang ke jamuan yang diumumkan mendadak. Para pelayan manusia berdiri di belakang, di sepanjang dinding, dengan kepala tertunduk, dan Liora mencari Vera di antara mereka dan tidak menemukannya, dan mengingat bahwa itu sudah diurus.
 
 Di ujung ruangan ada kursi yang terlalu besar, dan di kursi itu duduk Tuan Putri Evangeline Veyra.
+
+[[tokoh:evangeline]]
 
 Gaunnya hitam, kepangnya rapi, dan tidak ada noda tinta di tangannya. Ia duduk dengan punggung tegak dan kaki yang sekarang sudah sampai lantai, dan wajahnya adalah wajah yang dipakainya di sidang Casimir Dren: tidak ada apa-apa di sana.
 
@@ -3749,7 +3840,6 @@ Itu malam terakhir selama seratus tahun ketika ia mengizinkan dirinya mengingat 
     id: 13,
     label: "Chapter 13",
     judul: "Abu di Tanah Netral",
-    bagian: "II",
     waktu: "Hari kelima belas Musim Terang, Tahun Perjanjian 109",
     tempat: "Dunhollow dan tanah netral di tepi Sungai Vren",
     sudut: "Ash kept by Liora",
@@ -3762,6 +3852,8 @@ Itu malam terakhir selama seratus tahun ketika ia mengizinkan dirinya mengingat 
 ### Seratus tahun kemudian
 
 Yang paling sering ditanyakan orang muda kepada Liora Haleth adalah bagaimana rasanya hidup selama itu, dan jawabannya selalu mengecewakan mereka.
+
+[[tokoh:liora]]
 
 Rasanya seperti pagar.
 
@@ -3824,6 +3916,8 @@ Liora sedang mengukur tiang lumbung ketika mereka datang. Ia meletakkan tali uku
 “Siapa yang menemukan?”
 
 “Rombongan Oren. Mereka memasang jerat di sisi timur.”
+
+[[tokoh:oren]]
 
 “Mereka menyentuhnya?”
 
@@ -3981,7 +4075,11 @@ Bukan utusan. Dua belas penunggang kuda dengan lambang takhta di pelana, berhent
 
 Isinya tiga kalimat. Liora masih bisa mengulangnya puluhan tahun kemudian, karena kalimat ketiganya disusun oleh seseorang yang tahu persis apa yang sedang ia lakukan.
 
+[[kertas:gulungan juru mahkota]]
+
 Bahwa seorang warga Caelrath ditemukan mati di tanah netral. Bahwa Dataran Morrowyn bertanggung jawab atas keamanan tanah netral di sisi utara berdasarkan Perjanjian Vren yang telah diperbarui. Dan bahwa takhta menuntut penjelasan dari pemegang keputusan Kaum Haleth secara langsung, di tempat, dalam waktu tujuh hari.
+
+[[/kertas]]
 
 Tidak ada nama di bagian bawah gulungan itu. Hanya segel.
 
@@ -4040,7 +4138,6 @@ Ia hanya duduk di dalam gelap, mengingat bau manis dan tipis di tanah netral, da
     id: 14,
     label: "Chapter 14",
     judul: "Seratus Tahun Tanpa Nama",
-    bagian: "II",
     waktu: "Pagi hari kedua puluh sembilan Musim Terang, Tahun Perjanjian 109",
     tempat: "Batu Perbatasan, Sungai Vren",
     sudut: "Ash kept by Liora",
@@ -4051,6 +4148,8 @@ Ia hanya duduk di dalam gelap, mengingat bau manis dan tipis di tanah netral, da
     latar: "sungai",
     teks: String.raw`
 Dari malam sidang di lumbung sampai pagi perundingan ada lima malam, dan Liora menghabiskan empat malam pertama dengan menyusun kalimat.
+
+[[tokoh:liora]]
 
 Bukan kalimat untuk perundingan. Kalimat untuk perundingan sudah selesai pada malam pertama, karena perundingan selalu sama, dan karena pasal-pasal Perjanjian Vren yang akan dipakai Caelrath hanya ada empat dan ia hafal keempatnya.
 
@@ -4093,6 +4192,8 @@ Bukan karena wajah itu tidak berubah. Ia memang sudah tahu wajah itu tidak akan 
 Yang tidak ia perhitungkan adalah bahwa wajah itu sudah selesai tumbuh.
 
 Terakhir kali Liora melihatnya, Tuan Putri Caelrath berumur tujuh belas tahun, masih lebih pendek daripadanya, dengan bahu anak-anak dan kepang yang selalu lepas di satu sisi. Yang berdiri di batu perbatasan pagi itu sudah dewasa, setinggi Liora dan bahkan mungkin satu jari lebih tinggi, dengan rahang dan bahu orang berumur dua puluh tahun. Rambutnya tidak dikepang. Gaunnya hitam dengan jahitan perak di lengan, potongannya sederhana dan mahal, dan tidak ada satu pun noda tinta di jarinya.
+
+[[tokoh:evangeline]]
 
 Seratus tahun, dan yang pertama kali melintas di kepala Liora adalah bahwa ia melewatkan tiga tahun terakhir pertumbuhan anak itu.
 
@@ -4369,7 +4470,6 @@ Kebenciannya masih utuh. Tidak satu pun bagiannya perlu diganti.
     id: 15,
     label: "Chapter 15",
     judul: "Kematian di Meja Jamuan",
-    bagian: "II",
     waktu: "Malam ketiga puluh enam Musim Terang, Tahun Perjanjian 109",
     tempat: "Aula Jamuan, Istana Vaernholm",
     sudut: "Ash kept by Evangeline",
@@ -4382,6 +4482,8 @@ Kebenciannya masih utuh. Tidak satu pun bagiannya perlu diganti.
 Jamuan malam itu diadakan untuk alasan yang sudah tidak diingat siapa pun.
 
 Evangeline tahu alasannya, karena ia yang menandatangani perintahnya, tetapi alasan itu ada di lembar ketiga sebuah berkas tentang hak air di tepi timur dan tidak menarik bagi siapa pun termasuk dirinya sendiri. Yang penting adalah bahwa empat puluh enam bangsawan Caelrath duduk di satu ruangan, dan selama mereka duduk di satu ruangan, mereka tidak sedang menulis surat kepada satu sama lain.
+
+[[tokoh:evangeline]]
 
 Ia duduk di ujung meja panjang, di kursi yang dulu kursi ayahnya, dan menghitung.
 
@@ -4454,6 +4556,8 @@ Di belakangnya, seseorang bertanya, “Apa yang Tuan Putri lihat?”
 Suara langkah mundur. Lebih dari tiga langkah.
 
 Pintu selatan terbuka, dan Lucan masuk.
+
+[[tokoh:lucan]]
 
 Ia masuk dengan cara yang sudah ia kerjakan selama seratus tahun, yaitu tanpa tergesa, dengan satu tangan masih memegang berkas yang jelas tidak ada hubungannya dengan apa pun di ruangan itu, sehingga seluruh ruangan mendapat kesan bahwa keadaan belum cukup buruk untuk membuatnya meletakkan berkasnya.
 
@@ -4670,7 +4774,6 @@ Air di baskom itu, keesokan paginya, ditemukan pelayan sudah mengering seluruhny
     id: 16,
     label: "Chapter 16",
     judul: "Dewan yang Menuntut Perang",
-    bagian: "II",
     waktu: "Hari keempat puluh Musim Terang, Tahun Perjanjian 109",
     tempat: "Lumbung Kedua, Dunhollow",
     sudut: "Ash kept by Liora",
@@ -4682,11 +4785,15 @@ Air di baskom itu, keesokan paginya, ditemukan pelayan sudah mengering seluruhny
     teks: String.raw`
 Dewan kaum dipanggil dengan cara yang sama sejak sebelum Liora lahir.
 
+[[tokoh:liora]]
+
 [[lokasi:lumbung-kedua]]
 
 Seorang anak berlari ke tujuh rumah terjauh. Tujuh rumah itu mengirim anak masing-masing ke tiga rumah berikutnya. Pada petang hari kedua, empat puluh satu kepala keluarga sudah tahu, dan pada petang hari ketiga mereka sudah tahu juga apa yang akan dibicarakan, karena tidak ada hal di Dunhollow yang bisa dirahasiakan selama tiga hari.
 
 Oren Vance tidak menunggu sampai hari ketiga.
+
+[[tokoh:oren]]
 
 Dalam sebelas hari sejak perundingan di batu perbatasan, ia pergi ke Petak Bawah dua kali, ke penyeberangan Vren tiga kali, dan ke rumah Ilsa Rennet sekali. Liora mengetahui semuanya, karena Dunhollow punya empat ratus tiga puluh jiwa dan sekurang-kurangnya seratus di antaranya suka bercerita.
 
@@ -4939,7 +5046,6 @@ Peti kayu di sudut ruangan tetap tertutup. Ia tidak membukanya malam itu, dan ti
     id: 17,
     label: "Chapter 17",
     judul: "Cara Tuan Putri Bertanya",
-    bagian: "II",
     waktu: "Akhir Musim Terang sampai awal Musim Luruh, Tahun Perjanjian 109",
     tempat: "Ruang Bawah dan Pelataran Dalam, Istana Vaernholm",
     sudut: "Ash kept by Evangeline",
@@ -4952,6 +5058,8 @@ Peti kayu di sudut ruangan tetap tertutup. Ia tidak membukanya malam itu, dan ti
 Mereka menangkap kurir itu di jalan selatan, delapan hari setelah jamuan, tanpa ribut-ribut.
 
 Namanya Tobin Reyl. Umurnya seratus enam puluh tahun, yang di Caelrath berarti cukup tua untuk dipercaya membawa surat dan terlalu muda untuk punya nama keluarga yang melindunginya. Ia bekerja untuk tiga wilayah sekaligus, dan itulah sebabnya daftar Lucan menempatkan namanya di baris paling atas.
+
+[[tokoh:lucan]]
 
 “Tiga dari dua puluh sembilan,” kata Lucan di tangga menuju ruang bawah. “Dia ada di desa yang sama, pada minggu yang sama, untuk tiga nama di daftar. Yang pertama di Hollen, yang keenam di Marrowbridge, dan yang kesembilan belas di jalan antara keduanya.”
 
@@ -4968,6 +5076,8 @@ Namanya Tobin Reyl. Umurnya seratus enam puluh tahun, yang di Caelrath berarti c
 Ruang bawah Vaernholm bukan penjara. Vaernholm tidak punya penjara, karena kaum yang tidak mati karena umur tidak melihat gunanya menyimpan orang. Yang ada adalah empat ruangan tanpa jendela di bawah dapur lama, dengan pintu besi dan satu kursi, dan ruangan-ruangan itu dipakai untuk satu hal saja.
 
 Evangeline masuk sendirian.
+
+[[tokoh:evangeline]]
 
 Ia tidak membawa alat. Ia tidak pernah membawa alat. Alat adalah cara orang yang tidak sabar, dan ketidaksabaran adalah satu-satunya hal yang tidak pernah ia miliki.
 
@@ -5206,7 +5316,6 @@ Kotak tembaga berisi abu Maelis Corr dikirim ke Hollen minggu itu juga, bersama 
     id: 18,
     label: "Chapter 18",
     judul: "Dua Versi Malam Itu",
-    bagian: "II",
     waktu: "Hari kesembilan Musim Luruh, Tahun Perjanjian 109",
     tempat: "Lumbung Tua di tepi Sungai Vren",
     sudut: "Ash kept by Liora",
@@ -5218,6 +5327,8 @@ Kotak tembaga berisi abu Maelis Corr dikirim ke Hollen minggu itu juga, bersama 
     teks: String.raw`
 Perundingan kedua diminta oleh Caelrath, dan kali ini Liora yang menentukan tempatnya.
 
+[[tokoh:liora]]
+
 Ia memilih lumbung tua di tepi Vren, di sisi Morrowyn, empat ratus langkah dari air. Alasannya sederhana dan ia tidak menyembunyikannya ketika ditanya. Di padang terbuka, pihak Caelrath selalu datang lebih dulu dan berdiri diam seperti deretan tiang. Di dalam lumbung, mereka harus masuk lewat satu pintu, satu per satu, dan harus menunggu sampai mata mereka menyesuaikan diri dengan gelap seperti orang biasa.
 
 [[lokasi:lumbung-tua]]
@@ -5225,6 +5336,8 @@ Ia memilih lumbung tua di tepi Vren, di sisi Morrowyn, empat ratus langkah dari 
 Itu bukan keuntungan yang besar. Liora tidak punya keuntungan yang besar, jadi ia mengumpulkan yang kecil-kecil.
 
 Oren Vance menentang pilihan tempat itu selama dua hari.
+
+[[tokoh:oren]]
 
 “Lumbung itu punya satu pintu.”
 
@@ -5249,6 +5362,10 @@ Ia tetap menyuruh membersihkan lumbung itu selama satu hari penuh. Jerami lama d
 Tujuh langkah bukan sesuatu yang bisa dituliskan dalam perjanjian, dan karena itu tidak ada yang bisa mengeluhkannya.
 
 Mereka datang bertujuh. Evangeline, Lucan, dua pengawal, dua juru tulis, dan orang berjubah abu-abu yang pincang di kaki kiri, yang kali ini membawa kotak kayu dan tidak melepaskannya sepanjang pertemuan.
+
+[[tokoh:lucan]]
+
+[[tokoh:evangeline]]
 
 “Lumbung,” kata Evangeline begitu masuk. Ia melihat berkeliling sekali, lalu duduk di bangku yang disediakan untuknya tanpa diminta dua kali. “Saya anggap ini kemajuan. Terakhir kali kita berdiri di rumput selama dua jam.”
 
@@ -5517,7 +5634,6 @@ Oren berjalan di sampingnya selama tiga puluh langkah berikutnya tanpa mendesak,
     id: 19,
     label: "Chapter 19",
     judul: "Kebaikan yang Salah Dibaca",
-    bagian: "II",
     waktu: "Hari kelima belas Musim Luruh, Tahun Perjanjian 109",
     tempat: "Dunhollow",
     sudut: "Ash kept by Liora",
@@ -5534,6 +5650,8 @@ Pertama anjing-anjing, yang berisik tanpa alasan. Lalu perapian di rumah-rumah d
 [[lokasi:sumur-tengah]]
 
 Liora sudah mendengar urutan itu selama tujuh puluh satu tahun dan masih bangun di bunyi ember.
+
+[[tokoh:liora]]
 
 Pagi itu ia mengerjakan hal-hal yang menjadi pekerjaan sebenarnya dari memegang keputusan, dan tidak satu pun di antaranya berhubungan dengan vampir.
 
@@ -5765,6 +5883,8 @@ Ia membetulkannya menjadi lima, dan empat hari kemudian ia harus membetulkannya 
 
 Malam itu Oren Vance datang membawa kabar bahwa surat dari Caelrath sudah dibacakan terbuka di Dewan Tinggi mereka, delapan hari lebih cepat daripada yang dijanjikan, dan bahwa isinya menyebutkan Dataran Morrowyn tidak terlibat dengan kalimat yang jauh lebih kuat daripada yang disepakati di lumbung.
 
+[[tokoh:oren]]
+
 “Saya akan berterus terang,” kata Oren di ambang pintu. “Saya tidak suka ini.”
 
 “Anda tidak suka kita dibebaskan dari tuduhan?”
@@ -5779,7 +5899,7 @@ Sebelum tidur ia mengerjakan satu hal lagi, dan hal itu bukan pekerjaan pemegang
 
 Ia mengambil kertas dan menuliskan daftarnya sendiri, tanpa niat menyimpannya.
 
-Roti di ambang pintu. Huruf-huruf di ruangan penuh buku. Kendi yang pecah di dapur bawah. Peta dengan utara di bawah. Selimut dari gudang bawah. Perapian yang menyala di lorong tanpa pipa pada musim dingin keempat. Dan satu hal lagi yang ia tulis paling akhir, yaitu bahwa dalam sembilan tahun tidak ada satu orang pun di rumah itu yang pernah memukul wajahnya, padahal punggung dan tangan dan tengkuk adalah urusan lain.
+[[kertas:catatan liora]]Roti di ambang pintu. Huruf-huruf di ruangan penuh buku. Kendi yang pecah di dapur bawah. Peta dengan utara di bawah. Selimut dari gudang bawah. Perapian yang menyala di lorong tanpa pipa pada musim dingin keempat.[[/kertas]] Dan satu hal lagi yang ia tulis paling akhir, yaitu bahwa dalam sembilan tahun tidak ada satu orang pun di rumah itu yang pernah memukul wajahnya, padahal punggung dan tangan dan tengkuk adalah urusan lain.
 
 Tujuh baris.
 
@@ -5816,7 +5936,6 @@ Ia tidak pernah memakainya sekali pun, dan ia tetap menjahit ulang tepinya setia
     id: 20,
     label: "Chapter 20",
     judul: "Anak yang Menjadi Abu",
-    bagian: "II",
     waktu: "Malam kesembilan belas Musim Luruh, Tahun Perjanjian 109",
     tempat: "Petak Atas, Dunhollow",
     sudut: "Ash kept by Liora",
@@ -5829,6 +5948,8 @@ Ia tidak pernah memakainya sekali pun, dan ia tetap menjahit ulang tepinya setia
 Senna Rennet hilang pada hari kesembilan belas bulan itu, antara sore dan petang, di jarak yang lebih dekat ke rumahnya daripada jarak sumur ke lumbung.
 
 Ilsa Rennet datang ke rumah Liora sendiri, tidak berlari, karena perempuan itu tidak pernah berlari seumur hidupnya.
+
+[[tokoh:liora]]
 
 “Cucu saya belum pulang,” katanya di ambang pintu. “Dia menggembala di petak atas. Kambingnya sudah pulang sendiri.”
 
@@ -5924,6 +6045,8 @@ Ia tidak menambahkan bagian yang lain, yaitu bahwa jarak langkah yang tetap sama
 
 Menjelang subuh, Oren Vance berdiri di pelataran rumah Liora bersama sembilan orang, dan Liora keluar menemui mereka karena ia tahu apa yang akan diminta dan tahu bahwa menundanya hanya akan memperburuk.
 
+[[tokoh:oren]]
+
 “Katakan,” kata Liora.
 
 “Saya tidak datang untuk menuntut perang,” kata Oren.
@@ -5994,6 +6117,8 @@ Ia membakar yang itu lebih cepat daripada yang lain, dan tidak memandangi apinya
 
 Yang kedelapan berbunyi begini.
 
+[[kertas:surat liora haleth]]
+
 *Kepada Tuan Putri Caelrath.*
 
 *Kemarin malam, seorang anak kaum saya berumur delapan tahun mati di petak gembalaan empat ratus langkah dari rumahnya. Pakaiannya utuh. Abunya ada di dalam pakaian itu. Rumput mati dua lengan dan empat jari di sekeliling tubuhnya. Tidak ada setetes pun di kainnya, di tanahnya, atau di mana pun.*
@@ -6013,6 +6138,8 @@ Yang kedelapan berbunyi begini.
 *Tempat dan waktu terserah Anda. Saya akan datang ke mana pun, termasuk ke dalam tembok Anda.*
 
 *Liora Haleth, pemegang keputusan Kaum Haleth.*
+
+[[/kertas]]
 
 Ia membaca ulang kalimat terakhir sebelum menyegelnya.
 
@@ -6091,7 +6218,6 @@ Ia tahu persis dari siapa ia mempelajari kebiasaan itu.
     id: 21,
     label: "Chapter 21",
     judul: "Jejak yang Mengarah Pulang",
-    bagian: "II",
     waktu: "Malam kedua puluh dua sampai hari kedua puluh delapan Musim Luruh, Tahun Perjanjian 109",
     tempat: "Petak Atas dan rumah Liora, Dunhollow",
     sudut: "Ash kept by Liora",
@@ -6102,6 +6228,8 @@ Ia tahu persis dari siapa ia mempelajari kebiasaan itu.
     latar: "malam",
     teks: String.raw`
 Tiga malam setelah pemakaman, Liora kembali ke petak atas sendirian.
+
+[[tokoh:liora]]
 
 Ia tidak memberitahu siapa pun. Pemegang keputusan tidak berjalan sendirian ke tempat orang mati pada tengah malam, dan apabila ada yang melihatnya, akan ada yang bertanya, dan ia belum punya jawaban yang mau ia berikan.
 
@@ -6215,11 +6343,15 @@ Penunggang itu pulang dua hari kemudian dengan jawaban.
 
 Jawaban itu pendek, ditulis dengan tangan yang Liora kenali dari sembilan tahun melihat daftar belanja dapur dikoreksi di pinggirnya.
 
+[[kertas:surat evangeline mahkota]]
+
 *Empat belas hari dari sekarang. Vaernholm, bukan perbatasan, karena yang perlu Anda lihat tidak bisa dipindahkan. Bawa dua orang. Perjanjian Vren pasal keenam berlaku untuk Anda sepanjang Anda berada di dalam tembok, dan saya menuliskannya di sini supaya Anda bisa menunjukkan kertas ini kepada dewan Anda.*
 
 *Daftar yang Anda minta ada bersama surat ini. Tiga puluh satu nama sekarang.*
 
 *Saya belum punya nama untuk hal yang kita cari. Siapa pun yang mengatakan sudah punya, sedang berbohong kepada Anda.*
+
+[[/kertas]]
 
 [[bukti:balasan-caelrath]]
 
@@ -6283,6 +6415,8 @@ Ia tidak menulis sepatah kata pun tentang kapur gosok.
 
 Empat hari kemudian ia berangkat ke Vaernholm, karena perjalanannya sembilan hari dan ia tidak mau sampai di gerbang itu dalam keadaan tergesa, dan Oren Vance berdiri di jalan setapak untuk melepasnya, dan menyerahkan sesuatu kepadanya tanpa penjelasan.
 
+[[tokoh:oren]]
+
 Sebelum itu, Oren berdiri di jalan setapak tersebut selama beberapa saat tanpa mengatakan apa-apa.
 
 “Saya akan menjaga dewan,” katanya akhirnya. “Sampai urusan Anda di sana selesai. Saya tidak janji lebih dari itu.”
@@ -6342,7 +6476,6 @@ Lalu ia menurunkan tangannya dari pelana, dan mereka turun ke lembah.
     id: 22,
     label: "Chapter 22",
     judul: "Kesepakatan Dua Musuh",
-    bagian: "II",
     waktu: "Sore hari ketiga puluh delapan Musim Luruh, Tahun Perjanjian 109",
     tempat: "Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -6354,7 +6487,11 @@ Lalu ia menurunkan tangannya dari pelana, dan mereka turun ke lembah.
     teks: String.raw`
 Gerbang Vaernholm tidak berubah sama sekali, dan itu hal pertama yang membuat Liora marah.
 
+[[tokoh:liora]]
+
 Ia sudah menyiapkan dirinya untuk banyak hal. Ia tidak menyiapkan dirinya untuk menemukan bahwa besi di daun gerbang itu masih berkarat di tempat yang sama persis, di sudut kanan bawah, setinggi lutut orang dewasa, tempat yang dulu selalu ia lihat setiap kali ia menunduk ketika rombongan Tuan Putri keluar.
+
+[[tokoh:evangeline]]
 
 Seratus tahun. Dan mereka bahkan tidak mengecat gerbangnya.
 
@@ -6365,6 +6502,8 @@ Pelataran dalam. Tiga puluh dua langkah dari gerbang ke tangga aula, dan ia tahu
 Dua orangnya berjalan di belakangnya, rapat, dengan wajah yang sudah mereka latih sepanjang sembilan hari perjalanan.
 
 Evangeline menunggu di kepala tangga, dengan Lucan selangkah di belakang sisi kirinya, dan tidak turun satu anak tangga pun untuk menyambut.
+
+[[tokoh:lucan]]
 
 “Pemegang Keputusan,” katanya.
 
@@ -6641,7 +6780,6 @@ Ia tidak tidur malam itu, dan pada pagi harinya, ketika pelayan datang membawa a
     id: 23,
     label: "Chapter 23",
     judul: "Serigala di Dalam Tembok",
-    bagian: "III",
     waktu: "Hari ketiga puluh sembilan sampai hari keempat puluh lima Musim Luruh, Tahun Perjanjian 109",
     tempat: "Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -6653,7 +6791,13 @@ Ia tidak tidur malam itu, dan pada pagi harinya, ketika pelayan datang membawa a
     teks: String.raw`
 Perintah itu dibacakan sekali lagi di dapur pada lonceng pertama, untuk giliran pagi yang belum mendengarnya di pelataran, dan Liora kebetulan berada di lorong ketika dibacakan, dan karena itu ia mendengar seluruhnya untuk kedua kalinya.
 
+[[tokoh:liora]]
+
+[[kertas:maklumat juru]]
+
 “Atas perintah Tuan Putri Caelrath. Tamu dari Dataran Morrowyn disebut dengan sebutan pemegang keputusan oleh seluruh isi istana ini, tanpa kecuali. Siapa pun yang memakai sebutan lain untuknya dikeluarkan dari Vaernholm pada hari itu juga, tanpa surat jalan dan tanpa upah bulan berjalan.”
+
+[[/kertas]]
 
 [[bukti:maklumat-sebutan]]
 
@@ -6688,6 +6832,8 @@ Perempuan tua bergaun hijau tua itu menghampirinya di galeri lantai dua, tanpa p
 “Nyonya Brack,” kata Liora.
 
 “Anda menghafal nama saya dari teguran Tuan Putri. Bagus.” Ia berdiri di dekat pagar galeri dan memandang ke pelataran bawah. “Saya akan berterus terang, karena pada umur saya berterus terang jauh lebih hemat. Saya tidak keberatan Anda ada di sini.”
+
+[[tokoh:evangeline]]
 
 “Delapan bangsawan lain keberatan.”
 
@@ -6728,6 +6874,8 @@ Sembilan tahun ia hidup di dalam tembok ini dengan satu aturan yang tidak pernah
 “Saya membaca tanda tangannya,” kata Liora.
 
 Di ruang baca itu ada sebelas orang. Evangeline, Lucan, dua juru tulis, dua orang Morrowyn yang ikut bersamanya, dan lima bangsawan yang datang tanpa diundang dan berdiri di dinding belakang dengan tangan terlipat.
+
+[[tokoh:lucan]]
 
 Liora melepas mantelnya dan menyerahkannya kepada salah seorang Morrowyn.
 
@@ -6929,7 +7077,7 @@ Yang pertama untuk Oren Vance, tiga halaman, berisi pembagian kerja empat orang 
 
 Yang kedua untuk dirinya sendiri, di lembar yang ia simpan di dalam bajunya, dan isinya empat baris.
 
-Pintu pelayan. Giliran yang ditukar. Empat belas nama yang tidak ditanyakan siapa pun. Dan satu hal lagi yang ia tulis paling akhir dan paling kecil, yaitu bahwa ia sudah bekerja enam hari berturut-turut di samping orang yang mengusirnya, dan bahwa dalam enam hari itu mereka tidak bertengkar sekali pun.
+[[kertas:catatan liora]]Pintu pelayan. Giliran yang ditukar. Empat belas nama yang tidak ditanyakan siapa pun.[[/kertas]] Dan satu hal lagi yang ia tulis paling akhir dan paling kecil, yaitu bahwa ia sudah bekerja enam hari berturut-turut di samping orang yang mengusirnya, dan bahwa dalam enam hari itu mereka tidak bertengkar sekali pun.
 
 Ia memandangi baris terakhir itu agak lama, lalu mencoretnya sampai tidak terbaca, lalu tetap tidak bisa tidur.
 `
@@ -6938,7 +7086,6 @@ Ia memandangi baris terakhir itu agak lama, lalu mencoretnya sampai tidak terbac
     id: 24,
     label: "Chapter 24",
     judul: "Daftar Nama Satu Malam",
-    bagian: "III",
     waktu: "Hari keempat puluh enam sampai hari kelima puluh empat Musim Luruh, Tahun Perjanjian 109",
     tempat: "Ruang Arsip, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -6950,15 +7097,21 @@ Ia memandangi baris terakhir itu agak lama, lalu mencoretnya sampai tidak terbac
     teks: String.raw`
 Lucan membawa denah lantai pada pagi hari kedelapan, dan jawabannya sembilan belas dari sembilan belas.
 
+[[tokoh:lucan]]
+
 “Setiap kematian di dalam tembok terjadi di ruangan yang punya pintu pelayan, atau di lorong pelayan itu sendiri,” katanya. “Saya memeriksanya dua kali. Satu-satunya yang hampir menjadi kekecualian adalah aula jamuan, karena aula jamuan tidak punya pintu pelayan kecil. Aula jamuan punya tiga pintu pelayan yang besar.”
 
 “Jadi bukan kekecualian,” kata Evangeline.
+
+[[tokoh:evangeline]]
 
 “Bukan.”
 
 Mereka bertiga berdiri di ruang kerja itu dengan denah terbentang di meja, dan untuk beberapa saat tidak ada yang mengatakan hal yang jelas.
 
 Liora yang akhirnya mengatakannya.
+
+[[tokoh:liora]]
 
 “Itu tidak cukup,” katanya.
 
@@ -7146,13 +7299,21 @@ Dan orang yang menyusun kalimat itu baru saja menutup ruang arsip Vaernholm dala
 
 Liora menuliskan kemungkinan-kemungkinannya di lembar yang ia simpan di dalam bajunya, dan menuliskan semuanya, termasuk yang tidak ia sukai.
 
+[[kertas:catatan liora]]
+
 Satu, orang itu sedang menyingkirkan saksi.
 
+[[/kertas]]
+
 Ia tidak tahu saksi dari apa. Mungkin saksi dari malam yang memalukan, meskipun ia tidak bisa membayangkan apa yang memalukan dari membuang seekor anjing. Mungkin saksi dari sesuatu yang terjadi di aula itu sebelum atau sesudahnya, yang tidak ia ketahui karena ia dibawa ke pelataran dan tidak pernah kembali.
+
+[[kertas:catatan liora]]
 
 Dua, orang lain sedang menyingkirkan saksi, dan orang itu tahu.
 
 Tiga, tanggal itu kebetulan.
+
+[[/kertas]]
 
 Ia mencoret yang ketiga. Dua ratus tiga puluh satu orang di satu aula, dan dua puluh sembilan dari mereka mati dengan cara yang tidak pernah dilihat siapa pun, dan tidak ada kemungkinan ketiga.
 
@@ -7219,7 +7380,6 @@ Liora duduk di tempat tidur itu dengan punggung lurus selama sisa malam, menghad
     id: 25,
     label: "Chapter 25",
     judul: "Tangan yang Berhenti",
-    bagian: "III",
     waktu: "Hari kelima puluh lima sampai hari keenam puluh dua Musim Luruh, Tahun Perjanjian 109",
     tempat: "Pelataran Latihan dan Galeri Lantai Dua, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -7232,6 +7392,12 @@ Liora duduk di tempat tidur itu dengan punggung lurus selama sisa malam, menghad
 Ruang arsip tetap tertutup selama empat hari.
 
 Liora meminta izin tertulis tiga kali. Permintaan pertama tidak dijawab. Permintaan kedua dijawab dengan satu kata, yaitu belum. Permintaan ketiga dijawab oleh Lucan, yang datang membawa kabar bahwa Tuan Putri sedang menangani urusan Dewan Tinggi dan akan mempertimbangkannya pada akhir minggu.
+
+[[tokoh:lucan]]
+
+[[tokoh:liora]]
+
+[[tokoh:evangeline]]
 
 Sementara itu, pekerjaan berjalan. Liora memeriksa empat tempat lagi, melatih dua dari empat orang Morrowyn yang baru datang, dan menuliskan laporan harian yang diserahkan kepada juru tulis dan tidak pernah dibalas.
 
@@ -7494,7 +7660,6 @@ Mengapa berhenti?
     id: 26,
     label: "Chapter 26",
     judul: "Satu Malam Tanpa Pertengkaran",
-    bagian: "III",
     waktu: "Hari kedelapan Musim Kelam, Tahun Perjanjian 109",
     tempat: "Desa Harrowfield dan sebuah rumah kosong di jalan pulang",
     sudut: "Ash kept by Liora",
@@ -7505,6 +7670,10 @@ Mengapa berhenti?
     latar: "hujan",
     teks: String.raw`
 Rusuk Liora membutuhkan tiga puluh sembilan hari, dan pada hari keempat puluh ia menunggang kuda ke Harrowfield bersama dua orang Caelrath dan satu orang Morrowyn, dan Tuan Putri Caelrath ikut karena kesepakatan menyebutkan tujuh tempat pertama.
+
+[[tokoh:liora]]
+
+[[tokoh:evangeline]]
 
 Ini tempat kelima.
 
@@ -7517,6 +7686,8 @@ Mereka tidak tahu apa-apa. Itu aturan tertua Caelrath, dan satu-satunya aturan y
 Jadi rombongan itu masuk Harrowfield sebagai pemeriksa pajak.
 
 “Jangan bicara,” kata Lucan kepada Evangeline, di jalan, dengan nada yang tidak pernah ia pakai di dalam tembok.
+
+[[tokoh:lucan]]
 
 “Saya bisa berbicara dengan manusia.”
 
@@ -7803,7 +7974,6 @@ Dan pertanyaan itu, kalau ia izinkan masuk, akan menyeret seratus tahun ikut ber
     id: 27,
     label: "Chapter 27",
     judul: "Kambing Hitam yang Rapi",
-    bagian: "III",
     waktu: "Hari kedua puluh enam sampai hari ketiga puluh empat Musim Kelam, Tahun Perjanjian 109",
     tempat: "Ruang Dewan dan Pelataran Dalam, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -7814,6 +7984,10 @@ Dan pertanyaan itu, kalau ia izinkan masuk, akan menyeret seratus tahun ikut ber
     latar: "lorong",
     teks: String.raw`
 Lucan menyampaikan temuannya pada pagi hari kedua puluh enam, di ruang dewan, di depan Tuan Putri, sembilan anggota Dewan Tinggi, dan satu tamu dari Dataran Morrowyn yang hadir atas undangan tertulis.
+
+[[tokoh:lucan]]
+
+[[tokoh:evangeline]]
 
 [[lokasi:ruang-dewan]]
 
@@ -7834,6 +8008,8 @@ Ia meletakkan empat berkas di atas meja, satu per satu.
 Ruangan itu bergerak.
 
 Liora memperhatikan bagaimana ruangan itu bergerak, dan ia mencatat bahwa yang membuatnya bergerak bukan tiga berkas pertama, melainkan yang keempat, karena yang keempat memberi mereka cerita, dan orang selalu lebih cepat memercayai cerita daripada angka.
+
+[[tokoh:liora]]
 
 “Apa hubungan malam itu dengan ini?” tanya salah seorang anggota dewan.
 
@@ -8039,7 +8215,11 @@ Di kamarnya, Liora menulis surat kepada Oren Vance.
 
 Surat itu pendek. Masa yang disepakati sudah diperpanjang satu kali dan akan habis dalam sebelas hari, dan ia meminta izin dewan kaumnya untuk tinggal dua bulan lagi, dan ia menuliskan alasannya dengan jujur sejauh yang bisa ia tuliskan di kertas yang akan melewati tujuh penyeberangan.
 
+[[kertas:surat liora haleth]]
+
 *Mereka sudah dua kali menghukum mati orang untuk hal ini. Dua-duanya memakai bukti yang disusun oleh tangan yang sama. Saya belum tahu tangan siapa. Saya tahu tangan itu ada di dalam gedung ini.*
+
+[[/kertas]]
 
 [[bukti:surat-untuk-oren]]
 
@@ -8064,7 +8244,6 @@ Ia tidak mencoretnya.
     id: 28,
     label: "Chapter 28",
     judul: "Jeda yang Terlalu Tenang",
-    bagian: "III",
     waktu: "Hari keempat puluh satu sampai hari kedelapan puluh dua Musim Kelam, Tahun Perjanjian 109",
     tempat: "Ruang Arsip dan sayap timur, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -8082,9 +8261,15 @@ Surat Oren Vance sampai pada hari keempat puluh dua.
 
 Dewan kaumnya memberinya dua bulan tambahan, dengan tiga syarat yang ditulis Oren dengan tulisan tangannya yang terlalu besar untuk kertas sekecil itu. Liora harus mengirim kabar setiap dua belas hari. Liora tidak boleh menandatangani apa pun atas nama Morrowyn. Dan apabila ada satu lagi orang Morrowyn yang mati, Liora harus pulang pada hari itu juga, tanpa menunggu izin siapa pun.
 
+[[tokoh:liora]]
+
 Di bagian bawah surat, di luar ketiga syarat itu, Oren menambahkan satu kalimat.
 
+[[kertas:surat oren haleth]]
+
 *Kalau gedung itu sudah mulai terasa seperti rumah, pulanglah lebih cepat.*
+
+[[/kertas]]
 
 [[bukti:surat-oren]]
 
@@ -8170,11 +8355,19 @@ Jedanya setelah seseorang dinyatakan bersalah.
 
 Ia menulis kesimpulannya di lembar baru, dengan kalimat yang paling sederhana yang bisa ia susun, supaya ia tidak bisa menipu dirinya sendiri kemudian.
 
+[[kertas:catatan liora]]
+
 *Yang melakukannya berhenti setiap kali ada orang lain yang disalahkan, dan berhenti selama waktu yang diperlukan supaya tuduhan itu melekat. Lalu ia mulai lagi.*
+
+[[/kertas]]
 
 Dan di bawahnya:
 
+[[kertas:catatan liora]]
+
 *Berarti jeda ini akan berakhir.*
+
+[[/kertas]]
 
 [[bukti:catatan-jeda]]
 
@@ -8183,6 +8376,8 @@ Sementara seluruh gedung itu mengendur, ada satu orang di dalamnya yang justru m
 Liora memperhatikannya karena ia memang memperhatikan orang itu, dan ia memperhatikan orang itu karena namanya ada di baris terakhir lembarnya, dan ia tidak berpura-pura kepada dirinya sendiri bahwa itu satu-satunya alasan.
 
 Tuan Putri Caelrath menggandakan jaga malam di tiga sayap pada hari kelima belas jeda, tanpa membawanya ke dewan.
+
+[[tokoh:evangeline]]
 
 Ia menolak dua undangan jamuan wilayah pada hari kedua puluh dua dan kedua puluh tiga, yang menurut juru tulis belum pernah ia lakukan seumur hidupnya.
 
@@ -8355,7 +8550,6 @@ Lalu ia duduk di lantai batu tempat Tuan Putri Caelrath duduk sebelas malam bert
     id: 29,
     label: "Chapter 29",
     judul: "Darah yang Salah Tertumpah",
-    bagian: "III",
     waktu: "Hari kedelapan puluh tiga Musim Kelam, Tahun Perjanjian 109",
     tempat: "ruang baca Tuan Halvard Kesh, lantai dua sayap selatan, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -8370,6 +8564,8 @@ Jeda itu berakhir pada hari kedelapan puluh tiga, satu jam sebelum fajar, dengan
 [[lokasi:ruang-baca-kesh]]
 
 Liora sampai di lantai dua sebelum penjaga mana pun.
+
+[[tokoh:liora]]
 
 Pintu ruang baca Tuan Halvard Kesh terkunci dari dalam, dan itu bukan kiasan. Kuncinya masih di lubangnya, diputar penuh, dan palang kayunya masih terpasang, dan penjaga memerlukan waktu untuk mendobraknya karena gedung itu dibangun pada zaman ketika orang masih membangun pintu dengan sungguh-sungguh.
 
@@ -8477,6 +8673,8 @@ Ia juga mengerjakan satu hal lagi untuk anak itu, yaitu meminta agar tugasnya di
 
 Lucan tiba tidak lama kemudian, lalu dua anggota dewan, lalu Tuan Putri Caelrath.
 
+[[tokoh:evangeline]]
+
 Liora menyampaikan temuannya di ruangan itu juga, berdiri, dengan suara yang ia jaga tetap rata.
 
 “Ada tiga hal yang berbeda dari lima puluh dua yang sebelumnya,” katanya. “Pertama, pekerjaannya tidak selesai. Tangannya masih ada, lingkaran di lantai ini tidak utuh, dan baunya tidak dihapus bersih. Kedua, ruangan ini terkunci dari dalam dengan kunci dan palang.”
@@ -8525,11 +8723,19 @@ Di lengan kiri ada satu bekas gigitan yang belum sembuh, yang sudah diketahui se
 
 Ia mencatat hal itu di lembarnya pada malam yang sama, di bawah baris terakhir yang berisi nama orang itu, dan ia mencatatnya dengan jujur, karena ia sudah berjanji kepada dirinya sendiri sejak hari pertama bahwa ia tidak akan menulis hanya hal-hal yang cocok.
 
+[[kertas:catatan liora]]
+
 *Lengannya bersih, kecuali satu luka yang saya buat sendiri. Diperlihatkan sendiri, tanpa diminta, sebelum siapa pun sempat memintanya.*
+
+[[/kertas]]
 
 Dan di bawahnya, karena ia jujur juga mengenai hal ini:
 
+[[kertas:catatan liora]]
+
 *Orang yang menunjukkan lengannya lebih dulu adalah orang yang sudah memastikan tidak ada yang perlu ditunjukkan.*
+
+[[/kertas]]
 
 [[bukti:catatan-lengan]]
 
@@ -8638,7 +8844,6 @@ Lalu ia pergi, dan Liora duduk di depan lembarnya yang terbuka tanpa menyentuh p
     id: 30,
     label: "Chapter 30",
     judul: "Tanggal yang Tidak Masuk Akal",
-    bagian: "III",
     waktu: "Hari kedelapan puluh lima sampai hari kedelapan puluh delapan Musim Kelam, Tahun Perjanjian 109",
     tempat: "Ruang Arsip dan ruang kain, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -8653,6 +8858,8 @@ Pemeriksaan lengan selesai dalam dua hari, sebagaimana dijanjikan, dan tidak men
 Delapan ratus dua belas orang. Tiga luka yang bisa dijelaskan, semuanya pada pelayan dapur, semuanya pisau. Tidak ada jahitan, tidak ada pembalut, tidak ada lengan yang menolak diperlihatkan.
 
 Liora tidak menunggu hasilnya. Ia sudah tahu hasilnya akan begitu sejak malam Lucan mengusulkan prosedurnya, dan ia menghabiskan kedua hari itu di ruang arsip, mengerjakan hal yang sudah ia mulai pada malam di ruang kain.
+
+[[tokoh:liora]]
 
 Ia mencocokkan tiga puluh tiga kertas kecil itu dengan berkas kematian.
 
@@ -8736,7 +8943,11 @@ Ia menemukannya pada sore hari kedua, di tempat yang tidak pernah ia buka selama
 
 Di sana namanya ada, ditulis dengan tinta yang sudah berubah cokelat.
 
+[[kertas:berkas juru]]
+
 *Tuan Casimir Dren. Wilayah Batu Pucat. Hilang pada malam keempat Musim Tunas, Tahun Perjanjian 5. Tidak ditemukan. Wilayah diserahkan kepada saudara perempuannya pada Tahun Perjanjian 7.*
+
+[[/kertas]]
 
 [[bukti:berkas-orang-hilang]]
 
@@ -8757,6 +8968,8 @@ Ia ingat ruang simpan di lantai tiga, dan tangan di rahangnya, dan kendi tembaga
 Dan ia ingat apa yang terjadi sesudahnya. Pada tahun itu ia berumur tiga belas tahun dan belum pernah berubah wujud sekali pun, dan seluruh gedung itu membicarakan kursi kosong Tuan Dren selama dua minggu, dan anak perempuan yang waktu itu masih menyuruhnya membawakan kotak tinta ke mana-mana tiba-tiba berhenti membicarakannya sama sekali pada hari kelima belas, dan tidak pernah menyebut namanya lagi selama seratus empat tahun berikutnya.
 
 Ia membawa kertas kecil itu kepada Evangeline pada malam yang sama.
+
+[[tokoh:evangeline]]
 
 Ia tidak membawanya ke ruang kain. Ia menunggu di lorong di depan ruang kerja Tuan Putri sampai lorong itu kosong, lalu masuk tanpa diantar siapa pun, dan meletakkan kertas kecil itu di atas meja di antara dua lilin.
 
@@ -8854,7 +9067,11 @@ Ia keluar, menutup pintu, dan berjalan ke ruang kain.
 
 Pada jam ketiga setelah tengah malam, Liora duduk di lantai batu ruang kain di sebelah peti keempat dari kiri di baris keempat, dengan lentera yang ia bawa sendiri kali ini, dan membaca ulang kertas kecil di sisinya.
 
+[[kertas:catatan evangeline]]
+
 *Casimir Dren. Batu Pucat. Malam kedelapan puluh enam Musim Kelam, Tahun Perjanjian 4.*
+
+[[/kertas]]
 
 [[bukti:kertas-peti]]
 
@@ -8886,11 +9103,19 @@ Dan seseorang yang lain, pada malam yang sama atau pada salah satu malam sesudah
 
 Ia menulisnya di lembarnya di sana juga, duduk di lantai, dengan tangan yang tidak sepenuhnya diam.
 
+[[kertas:catatan liora]]
+
 *Yang melakukan ini merencanakan siapa yang mati, berapa lama sebelumnya, dan sudah melakukannya sejak sebelum saya datang ke gedung ini.*
+
+[[/kertas]]
 
 Dan di bawahnya, karena ia berjanji kepada dirinya sendiri untuk jujur:
 
+[[kertas:catatan liora]]
+
 *Pada malam kedelapan puluh enam Musim Kelam, Tahun Perjanjian 4, Evangeline Veyra berumur sebelas tahun.*
+
+[[/kertas]]
 
 [[bukti:catatan-tanggal]]
 
@@ -8902,7 +9127,11 @@ Syarat pertama Oren Vance berbunyi kirim kabar setiap dua belas hari. Syarat itu
 
 Ia menuliskan empat hal.
 
+[[kertas:surat liora haleth]]
+
 Bahwa seorang anggota Dewan Tinggi mati pada hari kedelapan puluh tiga dan jedanya sudah berakhir. Bahwa ada darah yang tertinggal, yang belum pernah terjadi sebelumnya, dan darah itu bukan darah yang mati. Bahwa delapan ratus dua belas orang diperiksa lengannya dan hasilnya tidak ada. Bahwa ia memerlukan dua bulan tambahan di luar dua bulan yang sudah diberikan.
+
+[[/kertas]]
 
 Ia tidak menuliskan Casimir Dren.
 
@@ -8927,7 +9156,6 @@ Hanya satu garis, seperti yang diajarkan kepadanya di ruangan penuh buku itu leb
     id: 31,
     label: "Chapter 31",
     judul: "Saksi Terakhir Malam Itu",
-    bagian: "III",
     waktu: "Hari kedelapan puluh sembilan Musim Kelam sampai hari kedua belas Musim Tunas, Tahun Perjanjian 109 dan 110",
     tempat: "Istana Vaernholm dan Wilayah Lereng Bakau, delapan hari berkuda ke timur laut",
     sudut: "Ash kept by Liora",
@@ -8939,7 +9167,11 @@ Hanya satu garis, seperti yang diajarkan kepadanya di ruangan penuh buku itu leb
     teks: String.raw`
 Liora meminta daftar hadir malam ketujuh belas Musim Luruh, Tahun Perjanjian 10, pada hari kedelapan puluh sembilan Musim Kelam, sehari sesudah malam yang ia habiskan di ruang kain.
 
+[[tokoh:liora]]
+
 Ia memintanya kepada Lucan, di depan dua juru tulis, dengan sengaja.
+
+[[tokoh:lucan]]
 
 “Tentu,” kata Lucan. “Dua lembar. Saya ambilkan sendiri.”
 
@@ -8968,6 +9200,8 @@ Ia tidak menuliskan apa pun mengenai hal itu di lembarnya malam itu.
 Ia tidak menuliskannya karena ia belum bisa memastikan apakah yang sedang ia kerjakan itu susunan atau dendam, dan karena ia sudah sembilan tahun hidup dengan kebiasaan memeriksa yang mana dari keduanya lebih dulu, dan karena pada malam itu, di kamar lamanya di lantai dua, jawabannya tidak cukup jelas untuk ditulis dengan tinta.
 
 Dua lembar, dua ratus tiga puluh satu nama, dan hanya empat puluh satu di antaranya yang tempatnya ikut dicatat: tiga puluh enam pemegang kursi, dan lima orang di sisi dinding yang ditulis di bawah garis. Sisanya berdiri, dan tempat orang yang berdiri tidak pernah dicatat. Hampir semua yang mati ada di antara yang empat puluh satu itu. Liora mencocokkan keempat puluh satu nama itu dengan berkas kematian selama satu malam penuh, dan hasilnya sama dengan yang dikatakan Evangeline di ambang pintu kamarnya.
+
+[[tokoh:evangeline]]
 
 Tiga yang masih hidup.
 
@@ -9169,7 +9403,11 @@ Mereka berangkat dua hari kemudian, bertiga, pada pagi hari kedua belas Musim Tu
 
 Malam sebelum berangkat, Liora menulis kabar dua belas harian untuk Oren Vance, sebagaimana syarat dewan kaumnya, dan kabar itu satu-satunya hal yang ia tulis dalam empat bulan itu yang bukan laporan.
 
+[[kertas:surat liora haleth]]
+
 *Ada saksi. Dia hidup, dia ingat, dan dia bersedia berdiri di depan mereka. Kalau saya tidak mengirim kabar berikutnya dalam dua belas hari, jangan kirim siapa pun. Tutup saja perbatasan.*
+
+[[/kertas]]
 
 [[bukti:kabar-dua-belas-hari]]
 
@@ -9182,7 +9420,6 @@ Itu keputusan yang ia ambil karena berhati-hati, tanpa alasan tertentu, dan kepu
     id: 32,
     label: "Chapter 32",
     judul: "Pembantaian di Jalan Pulang",
-    bagian: "III",
     waktu: "Hari kedelapan belas Musim Tunas, Tahun Perjanjian 110",
     tempat: "Celah Batu Kembar, dua hari berkuda dari Vaernholm",
     sudut: "Ash kept by Liora",
@@ -9195,6 +9432,8 @@ Itu keputusan yang ia ambil karena berhati-hati, tanpa alasan tertentu, dan kepu
 Mereka berkuda selama enam hari tanpa kejadian apa pun.
 
 Sabine Ostred berkuda lebih baik daripada yang Liora duga untuk orang yang tidak keluar dari halamannya selama empat puluh sembilan tahun, dan pada malam kedua ia bahkan mulai berbicara, sedikit, mengenai hal-hal yang tidak ada hubungannya dengan Vaernholm. Mengenai rawa bakau yang surut lebih jauh setiap abad. Mengenai cara memperbaiki papan jendela supaya tidak melengkung. Mengenai pelayan manusianya yang sudah empat keturunan, dan yang tidak satu pun pernah tahu apa majikan mereka.
+
+[[tokoh:liora]]
 
 Pada malam keempat, mereka berkemah di hulu dan Sabine Ostred bertanya satu hal.
 
@@ -9382,6 +9621,8 @@ Liora duduk di jalan berbatu itu di sebelah abu Sabine Ostred dengan guci di pan
 
 Tuan Putri Caelrath memberinya satu syarat sebelum ia berangkat, dan syarat itu adalah bahwa tidak ada satu pun orang gedung itu yang boleh tahu hari keberangkatannya sebelum malam sebelumnya.
 
+[[tokoh:evangeline]]
+
 Ia mematuhi syarat itu dengan cermat.
 
 Ia tidak mengatakan hari keberangkatannya kepada siapa pun.
@@ -9421,7 +9662,6 @@ Lalu ia duduk di lantai batu itu, bersandar ke dinding, pada tempat yang sama pe
     id: 33,
     label: "Chapter 33",
     judul: "Pengakuan yang Tidak Pernah Datang",
-    bagian: "III",
     waktu: "Hari kedua puluh satu sampai hari kedua puluh tiga Musim Tunas, Tahun Perjanjian 110",
     tempat: "ruang bawah, Ruang Arsip, dan lorong sayap barat, Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -9436,6 +9676,8 @@ Tawanan itu mati pada malam pertamanya di ruang bawah Vaernholm, delapan jam seb
 Mereka menemukannya tergantung di terali jendela setinggi dada dengan ikat pinggangnya sendiri, dan karena jendelanya setinggi dada, mereka mengatakan bahwa orang itu harus benar-benar ingin mati untuk melakukannya dengan cara itu.
 
 Liora diizinkan melihat tubuhnya selama seperempat jam.
+
+[[tokoh:liora]]
 
 Ia memeriksa tiga hal.
 
@@ -9455,6 +9697,8 @@ Yang membuatnya berhenti bukan pembahasannya. Yang membuatnya berhenti adalah ur
 
 Sembilan anggota Dewan Tinggi duduk di satu sisi meja panjang itu, Tuan Putri Caelrath di ujungnya, dan juru tulis takhta berdiri di belakang bahu kiri Tuan Putri dengan buku catatan terbuka, sebagaimana selalu, dan ketika Liora menyebutkan bekas memar melingkar di pergelangan tawanan tersebut, satu-satunya orang di ruangan itu yang menulis adalah orang yang berdiri.
 
+[[tokoh:evangeline]]
+
 Ia menuliskannya dengan lengkap. Liora melihat penanya bergerak terus sampai kalimatnya habis, lalu berhenti, lalu kembali ke awal baris berikutnya dengan tarikan kecil ke bawah.
 
 Sesudah rapat itu bubar, Liora meminta izin membaca catatan rapatnya.
@@ -9466,6 +9710,8 @@ Ketiga hal yang ia laporkan ada di sana, ketiganya, lengkap, dengan angka langka
 Dan di bawahnya ada satu baris lagi, yang tidak pernah diucapkan siapa pun di dalam ruangan itu, yang berbunyi bahwa keterangan tersebut disampaikan oleh tamu dari Dataran Morrowyn yang memeriksa tubuh tawanan tanpa pendamping resmi.
 
 “Saya menambahkan keberatan dewan,” kata Lucan ketika Liora menunjuk baris itu. “Kalau tidak saya tambahkan, keberatan tersebut akan diajukan lagi bulan depan dan Anda akan menjawabnya lagi dari awal. Sekarang keberatan itu sudah tertulis dan sudah selesai.”
+
+[[tokoh:lucan]]
 
 Itu masuk akal. Itu bahkan menolongnya.
 
@@ -9660,7 +9906,6 @@ Ia melipat lembar itu dua kali dan membakarnya di lampu dinding kedua di lorong 
     id: 34,
     label: "Chapter 34",
     judul: "Racun di Jamuan Terakhir",
-    bagian: "IV",
     waktu: "Malam kelima puluh dua Musim Terang, Tahun Perjanjian 110",
     tempat: "Aula Besar, Istana Vaernholm",
     sudut: "Ash kept by Evangeline",
@@ -9671,6 +9916,8 @@ Ia melipat lembar itu dua kali dan membakarnya di lampu dinding kedua di lorong 
     latar: "lorong",
     teks: String.raw`
 Evangeline menentang jamuan itu dalam tiga pertemuan berturut-turut, dan ia kalah enam berbanding tiga pada pertemuan keempat.
+
+[[tokoh:evangeline]]
 
 Alasan dewan masuk akal, dan itu bagian yang paling menjengkelkan. Sebelas wilayah luar sudah berhenti mengirim pajak. Empat di antaranya mulai menyebut diri mereka wilayah berdiri sendiri dalam surat, dengan hati-hati, dengan kalimat yang masih bisa ditarik kembali. Kalau Vaernholm tidak memperlihatkan bahwa gedung itu masih gedung, dalam satu musim lagi tidak akan ada yang bisa diperlihatkan.
 
@@ -9752,6 +9999,8 @@ Ia memerintahkan susu kapur dan arang dari gudang obat, dalam jumlah yang tidak 
 
 Ia memerintahkan orang-orangnya menahan Nyonya Marisse Kalder, yang berteriak bahwa racun itu dari Tuan Putri sendiri, dan ia memerintahkannya ditahan dengan sopan dan diberi arang juga, dan perempuan itu termasuk yang hidup.
 
+[[tokoh:marisse]]
+
 Dan ia memerintahkan agar tidak ada satu pun dari semua itu yang dilakukan di luar aula, karena di luar aula ada dua ratus pelayan manusia yang tidak boleh melihat bangsawan mati dengan cara yang tidak bisa dijelaskan kepada manusia.
 
 Sembilan belas orang mati di aula besar Vaernholm pada malam itu.
@@ -9775,6 +10024,8 @@ Ia tetap menghitungnya setiap malam selama bertahun-tahun sesudahnya.
 Ia menghitungnya sendiri, dua kali, berjalan di antara meja dengan ujung kainnya diangkat supaya tidak menyeret abu, dan pada hitungan kedua angkanya tetap sembilan belas, dan ia tetap menghitungnya sekali lagi.
 
 Liora Haleth sampai di aula pada sepertiga akhir seperempat jam itu.
+
+[[tokoh:liora]]
 
 Ia datang dari sayap utara dengan rambut masih basah dan tanpa sepatu, dan ia masuk ke aula itu, berhenti di ambang pintu selama satu tarikan napas, lalu berkata satu hal yang terdengar sampai ke tempat Evangeline berdiri.
 
@@ -9803,6 +10054,8 @@ Seluruh aula menengadah.
 Dua ratus wajah, dan setiap wajah mengenalinya. Namanya sudah dibacakan sebagai buronan di empat puluh enam wilayah sejak Musim Tunas, dan ia berdiri di galeri itu seperti juru tulis yang tidak pernah pergi.
 
 Lucan Ferrant berdiri di galeri lantai dua, di tempat Nyonya Sabine Ostred berdiri seratus tahun sebelumnya sambil menunggu mantelnya, dengan kedua tangan di tepi pagar batu, berpakaian seperti yang selalu ia pakai, rapi, tanpa lambang, tanpa senjata.
+
+[[tokoh:lucan]]
 
 Di aula besar Vaernholm pada malam itu ada dua ratus orang, dan tidak ada satu pun dari dua ratus orang itu yang bergerak selama beberapa saat.
 
@@ -9881,7 +10134,6 @@ Evangeline tidak menoleh kepadanya.
     id: 35,
     label: "Chapter 35",
     judul: "Serigala di Aula Istana",
-    bagian: "IV",
     waktu: "Hari kelima puluh tiga sampai hari ketujuh puluh delapan Musim Terang, Tahun Perjanjian 110",
     tempat: "Dunhollow, lalu gerbang dan Aula Besar Istana Vaernholm",
     sudut: "Ash kept by Liora",
@@ -9892,6 +10144,8 @@ Evangeline tidak menoleh kepadanya.
     latar: "api",
     teks: String.raw`
 Liora berkuda pulang ke Dunhollow pada hari kelima puluh empat dan berdiri di depan dewan kaumnya pada hari keenam puluh dua.
+
+[[tokoh:liora]]
 
 Ia menyampaikan empat hal, berurutan, tanpa membaguskan satu pun.
 
@@ -9906,6 +10160,8 @@ Dan bahwa ia meminta dua ratus orang.
 Dewan kaum Dataran Morrowyn menolaknya dengan sebelas suara berbanding dua.
 
 Oren Vance yang menyampaikan penolakan tersebut, karena itu tugasnya, dan ia menyampaikannya sambil berdiri, dan ia tidak melihat ke lantai sekali pun.
+
+[[tokoh:oren]]
 
 “Kami tidak berutang satu nyawa pun kepada gedung itu,” katanya. “Mereka menahan Anda sembilan tahun. Mereka mengembalikan Anda dengan cara yang tidak akan saya ulangi di ruangan ini. Dan sekarang kita diminta mengubur anak-anak kita supaya tembok mereka tetap berdiri.”
 
@@ -9973,6 +10229,8 @@ Mereka sampai di Vaernholm pada hari ketujuh puluh dua Musim Terang, enam hari s
 
 Gerbang utara dibuka untuk mereka oleh dua belas pemegang wilayah vampir yang mengerjakannya sendiri, karena di gedung itu sudah tidak ada seorang pun pelayan manusia sejak Evangeline mengumpulkan seluruhnya di halaman dalam pada pagi sesudah jamuan dan mengirim mereka keluar dengan upah empat bulan di tangan masing-masing.
 
+[[tokoh:evangeline]]
+
 Dua ratus enam belas pelayan manusia keluar dari gedung itu pada hari kelima puluh tiga Musim Terang, dan tidak satu pun dari mereka tahu bahwa mereka adalah satu-satunya orang di seluruh perkara tersebut yang dikeluarkan dari gedung itu tepat waktu.
 
 Enam hari itu adalah enam hari paling aneh yang pernah Liora jalani di gedung itu.
@@ -10005,7 +10263,11 @@ Dan pada malam ketiga, ia membawa seluruh orang Morrowyn ke halaman dalam dan me
 
 Malam itu, Liora menulis satu kalimat di lembarnya.
 
+[[kertas:catatan liora]]
+
 *Dia tidak pernah berterima kasih kepada siapa pun seumur hidupnya, dan dia berlutut di tanah selama tiga jam.*
+
+[[/kertas]]
 
 Mereka datang pada malam hari ketujuh puluh delapan, satu jam sesudah tengah malam, dan mereka datang dari dua arah sekaligus.
 
@@ -10102,7 +10364,6 @@ Serangan di gerbang utara adalah dua ratus orang yang dibayar di muka supaya sel
     id: 36,
     label: "Chapter 36",
     judul: "Istana yang Runtuh Semalam",
-    bagian: "IV",
     waktu: "Subuh sampai siang hari ketujuh puluh sembilan Musim Terang, Tahun Perjanjian 110",
     tempat: "sayap timur dan reruntuhan Istana Vaernholm",
     sudut: "Ash kept by Evangeline",
@@ -10117,6 +10378,8 @@ Tembok Istana Vaernholm terbuat dari batu, dan karena itulah selama empat ratus 
 Batunya memang tidak terbakar. Yang terbakar adalah semua yang ada di dalam batu itu, yaitu lantai papan, panel dinding, tangga, langit-langit, rangka atap, dan empat ratus tahun kertas.
 
 Evangeline mengerti seluruh malam itu pada saat ia melihat ketiga titik apinya, karena ketiga titik itu adalah tiga tempat yang paling jauh satu sama lain di seluruh gedung itu, dan karena tidak ada satu orang pun yang bisa menyalakan ketiganya dalam satu malam yang sama.
+
+[[tokoh:evangeline]]
 
 Ketiganya tidak dinyalakan malam itu.
 
@@ -10177,6 +10440,8 @@ Ada satu ruangan di seluruh gedung itu yang tidak ia lepaskan.
 Ruang kain ada di lantai bawah sayap timur, dan lantai bawah sayap timur masih bisa dimasuki pada jam kelima, dan tidak akan bisa dimasuki pada jam keenam.
 
 Di dalam ruang kain itu ada tiga puluh empat peti tembaga dalam tujuh baris, satu peti kayu biasa di ujung baris ketujuh, dan Tuan Lucan Ferrant, yang berdiri di antara pintu dan baris keempat seperti orang yang sudah menunggu cukup lama dan tidak keberatan menunggu sedikit lagi.
+
+[[tokoh:lucan]]
 
 “Saya menghitung Anda akan sampai di sini pada jam kelima,” katanya. “Saya memberi diri saya kelonggaran setengah jam.”
 
@@ -10290,6 +10555,8 @@ Sebelas pemegang wilayah lain masih hidup di suatu tempat di luar sana, tersebar
 
 Salah seorang dari kelima pemegang wilayah itu, Nyonya Kalder, yang pada malam jamuan berteriak bahwa racun itu dari Tuan Putri sendiri, mendatangi Evangeline di halaman pada siang hari itu dan berdiri di depannya dan tidak tahu harus berkata apa.
 
+[[tokoh:marisse]]
+
 “Tuan Putri,” katanya akhirnya, “kami turut—”
 
 “Jangan.”
@@ -10315,7 +10582,6 @@ Ia sedang menghitung langkah.
     id: 37,
     label: "Chapter 37",
     judul: "Yang Tersisa di Pagi Hari",
-    bagian: "IV",
     waktu: "Hari kedelapan puluh sampai hari kesembilan puluh satu Musim Terang, Tahun Perjanjian 110",
     tempat: "reruntuhan Vaernholm, jalan barat, dan Dunhollow",
     sudut: "Ash kept by Liora",
@@ -10336,6 +10602,8 @@ Itu hari yang paling pendek dari ketiganya, dan bukan karena pekerjaannya sediki
 Kaum Dataran Morrowyn mengubur orangnya di tanah, dan di tanah wilayahnya sendiri kalau bisa, dan tidak bisa pada hari itu, sehingga mereka menguburnya di luar gerbang barat Vaernholm, di lereng yang menghadap jalan pulang, dua puluh enam lubang yang digali oleh tangan yang sudah dua malam tidak tidur.
 
 Liora berdiri di barisan paling belakang, sebagaimana yang harus dilakukan pemegang keputusan, dan membacakan kedua puluh enam nama itu sampai habis, dan tidak satu pun ia bacakan dari kertas.
+
+[[tokoh:liora]]
 
 Mabry Dunn. Hadric sudah dikubur di Celah Batu Kembar, jadi namanya ia bacakan juga, yang membuat angkanya dua puluh tujuh di mulutnya meskipun lubangnya dua puluh enam.
 
@@ -10358,6 +10626,8 @@ Itu hari yang paling panjang dari ketiganya.
 Tidak ada peti tembaga di seluruh reruntuhan itu selain sembilan yang mereka keluarkan dari ruang kain, dan tembaga tidak bisa dibuat dalam tiga hari. Jadi abu tujuh pemegang wilayah dan sepuluh orang yang mati di lantai tiga dikumpulkan ke dalam guci tanah liat dari dapur bawah, satu-satunya ruangan di gedung itu yang isinya tidak bisa terbakar.
 
 Evangeline mengawasi seluruh pengumpulan itu sendirian, dan tidak mengizinkan satu pun guci diisi tanpa ia melihatnya, dan menuliskan nama di sisi setiap guci dengan arang.
+
+[[tokoh:evangeline]]
 
 Pekerjaan itu memerlukan sembilan jam dan dikerjakan dengan sekop kayu, sapu, dan tangan.
 
@@ -10436,6 +10706,8 @@ Dan di situlah Liora Haleth, yang sudah seratus sepuluh tahun tidak pernah kalah
 “Karena perhitungan Anda salah,” katanya.
 
 Oren Vance menerimanya dengan cara yang membuat segalanya lebih buruk daripada kalau ia marah.
+
+[[tokoh:oren]]
 
 “Baik,” katanya.
 
@@ -10582,7 +10854,6 @@ Liora menutup pintu lumbung itu dari luar, tidak menguncinya, dan berjalan pulan
     id: 38,
     label: "Chapter 38",
     judul: "Tamu Paling Menyebalkan",
-    bagian: "IV",
     waktu: "Hari pertama sampai hari kelima puluh delapan Musim Luruh, Tahun Perjanjian 110",
     tempat: "Lumbung Kedua dan desa Dunhollow, Dataran Morrowyn",
     sudut: "Ash kept by Liora",
@@ -10594,7 +10865,11 @@ Liora menutup pintu lumbung itu dari luar, tidak menguncinya, dan berjalan pulan
     teks: String.raw`
 Dalam dua puluh hari pertama, Evangeline Veyra mengeluhkan dua puluh enam hal.
 
+[[tokoh:evangeline]]
+
 Liora tidak bermaksud menghitungnya. Ia menghitungnya karena ia sudah seratus sepuluh tahun hidup di dekat orang yang menghitung segalanya, dan kebiasaan itu menular seperti logat.
+
+[[tokoh:liora]]
 
 Ia mengeluhkan baunya, yang kambing. Lalu baunya yang jerami. Lalu baunya yang asap kayu, yang menurutnya lebih buruk daripada kambing karena menempel di kain.
 
@@ -10647,6 +10922,8 @@ Liora menuliskan hal itu di lembarnya pada hari kedua puluh dan tidak menunjukka
 Desa itu membenci Evangeline dengan cara yang tertib.
 
 Tidak ada yang melemparinya. Tidak ada yang mengancamnya. Orang Dataran Morrowyn tidak begitu, dan Oren Vance tidak akan mengizinkannya, dan Oren Vance menegaskan hal itu di rumah dewan pada hari ketiga dengan satu kalimat yang Liora hormati seumur hidupnya.
+
+[[tokoh:oren]]
 
 “Dia tamu yang kita benci,” katanya. “Dia tetap tamu. Siapa pun yang menyentuhnya berurusan dengan saya, dan saya menentang kehadirannya lebih keras daripada kalian semua.”
 
@@ -10805,7 +11082,6 @@ Ia duduk di lantai tanah Lumbung Kedua Dunhollow, di ujung timur desanya sendiri
     id: 39,
     label: "Chapter 39",
     judul: "Nama yang Kembali Diucapkan",
-    bagian: "IV",
     waktu: "Hari kedelapan sampai hari kelima puluh satu Musim Kelam, Tahun Perjanjian 110",
     tempat: "Dunhollow, Dataran Morrowyn",
     sudut: "Ash kept by Liora",
@@ -10825,6 +11101,8 @@ Maret bilang itu demam musim.
 
 Maret sudah mengurus demam musim di Dunhollow sejak sebelum Liora lahir, dan Maret belum pernah salah mengenai demam musim, dan Liora menerima keterangan itu seperti ia menerima keterangan Maret selama tujuh puluh satu tahun, yaitu tanpa memeriksanya.
 
+[[tokoh:liora]]
+
 Yang dikerjakan desa itu adalah yang selalu dikerjakannya. Air hangat, kain basah di dahi, jendela ditutup, dan anak-anak yang belum sakit dipindahkan tidur ke rumah saudara di jalan lain.
 
 Pada hari kedua belas, dua dari sembilan orang itu panasnya turun, dan hal itu menguatkan keterangan Maret, dan Liora berhenti memikirkannya sama sekali selama satu hari penuh karena pada hari itu ada dua pagar yang harus diperiksa di petak atas dan satu pertengkaran mengenai batas tanah yang sudah berumur enam puluh tahun.
@@ -10836,6 +11114,8 @@ Pada hari ketiga belas, Liora berdiri di Lumbung Kedua dan menyebutkan angkanya 
 “Sembilan orang. Enam anak. Maret bilang demam musim.”
 
 Evangeline berhenti di tengah kalimat yang sedang ia ucapkan mengenai tirai jendela.
+
+[[tokoh:evangeline]]
 
 “Berapa lama sampai panasnya turun?”
 
@@ -10878,6 +11158,8 @@ Lalu ia menyuruh Liora mencium tanah di sisi utara sumur itu, bukan airnya.
 Ia sudah melewati tanah itu ratusan kali dalam tujuh puluh satu tahun, dan ia tidak pernah sekali pun berjalan di atasnya sambil mencium, karena tidak ada alasan bagi pemegang keputusan untuk mencium tanah di sisi utara sumur desanya sendiri sampai ada yang menyuruhnya.
 
 Mereka menggali pada pagi harinya, berenam dengan empat orang Oren Vance, dan pada kedalaman satu setengah tombak mereka menemukan bangkai seekor sapi muda yang jatuh ke dalam celah batu di tepi parit atas, di titik tempat air parit atas merembes ke arah sumur kedua.
+
+[[tokoh:oren]]
 
 Sapi itu bukan perbuatan siapa pun. Tidak ada racun, tidak ada tangan, tidak ada orang yang berjalan melewati hidung siapa pun. Itu hanya seekor sapi yang jatuh ke celah pada suatu malam Musim Luruh di tempat yang tidak dilihat orang.
 
@@ -11044,7 +11326,6 @@ Sesudah itu tidak ada bunyi apa pun lagi dari dalam lumbung itu sampai pagi.
     id: 40,
     label: "Chapter 40",
     judul: "Harga yang Tidak Ia Katakan",
-    bagian: "IV",
     waktu: "Hari kelima puluh dua Musim Kelam, Tahun Perjanjian 110, sampai hari kesembilan belas Musim Tunas, Tahun Perjanjian 111",
     tempat: "Lumbung Kedua, Dunhollow",
     sudut: "Ash kept by Evangeline",
@@ -11057,6 +11338,8 @@ Sesudah itu tidak ada bunyi apa pun lagi dari dalam lumbung itu sampai pagi.
 Kabar itu datang pada hari kelima puluh dua Musim Kelam, tiga hari sesudah malam ketika seseorang memanggilnya dengan nama yang sudah seratus tahun tidak dipakai siapa pun di dunia ini.
 
 Evangeline membaca surat itu dua kali, lalu melipatnya, lalu duduk di dipan yang terlalu pendek enam jari dan tidak bangun selama kira-kira satu jam.
+
+[[tokoh:evangeline]]
 
 Dua pemegang wilayah lagi. Dua yang pertama, pada Musim Luruh, mati di sebelah tenggara, dan dua yang ini di arah yang sama, tetapi lebih dekat, bergerak dari tenggara ke barat laut.
 
@@ -11180,6 +11463,8 @@ Ia meminta satu hal kepada perempuan tua bernama Maret yang merebus akar, dengan
 
 Dan ia meminta kertas serta tinta kepada Liora Haleth.
 
+[[tokoh:liora]]
+
 “Untuk apa?”
 
 “Untuk lima surat kepada lima pemegang wilayah, yang isinya perintah supaya mereka berpencar lebih jauh lagi dan berhenti menulis kepada saya.”
@@ -11188,7 +11473,11 @@ Itu kalimat yang disusun dengan baik, karena kalimat itu benar.
 
 Ia memang menulis kelima surat itu, dan mengirimkannya, dan isinya memang itu. Ia hanya tidak menyebutkan bahwa ia juga menulis surat keenam, yang ia simpan di bawah papan ketiga dari pintu di lantai tanah Lumbung Kedua, dan yang di bagian atasnya tertulis satu baris saja.
 
+[[kertas:lipatan evangeline]]
+
 *Untuk dibaca sesudahnya.*
+
+[[/kertas]]
 
 Surat keenam itu ia tulis dalam dua malam, dan ia merobek yang pertama.
 
@@ -11279,7 +11568,6 @@ Dan hari ketujuh dari minggu ketujuh, yaitu hari ketika garam kelabu selesai men
     id: 41,
     label: "Chapter 41",
     judul: "Kalimat yang Sama",
-    bagian: "V",
     waktu: "Senja sampai pagi hari kedua puluh enam Musim Tunas, Tahun Perjanjian 111",
     tempat: "jalan utara dan ujung timur Dunhollow, Dataran Morrowyn",
     sudut: "Ash kept by Liora",
@@ -11293,6 +11581,8 @@ Anak-anak sudah di lereng barat sejak dua hari sebelumnya, tujuh puluh sembilan 
 
 Yang tinggal di Dunhollow ada delapan puluh satu orang, semuanya atas kemauan sendiri, karena Liora Haleth sudah berhenti memerintahkan siapa pun untuk urusan yang berhubungan dengan orang itu sejak hari ia berdiri di lereng Petak Atas pada Musim Terang.
 
+[[tokoh:liora]]
+
 Mereka menunggu selama tujuh hari.
 
 Tujuh hari itu dikerjakan sebagaimana kaum Haleth mengerjakan segala sesuatu, yaitu dengan membagi giliran.
@@ -11301,9 +11591,13 @@ Dua puluh orang menjaga jalan utara, dua puluh menjaga jalan timur, dua puluh me
 
 Evangeline keluar dari Lumbung Kedua satu kali setiap hari, pada senja, dan berjalan ke tiga titik jaga, dan memeriksa penempatan orangnya, dan mengubahnya tiga kali selama tujuh hari.
 
+[[tokoh:evangeline]]
+
 Pada hari kelima ia memindahkan empat orang dari parit atas ke tikungan jalan utara.
 
 “Mengapa tikungan?” tanya Oren Vance.
+
+[[tokoh:oren]]
 
 “Karena jalan utara lurus selama empat ratus langkah lalu menikung sekali, dan orang yang berjalan kaki tanpa senjata akan memilih jalan yang bisa ia lihat ujungnya.”
 
@@ -11320,6 +11614,8 @@ Ia sudah empat kali berdiri di tepi batas semacam itu, dan kelima kalinya merupa
 Batas itu melintang di jalan tanah tersebut, setajam tepi penggaris, dan di baliknya ada seseorang yang berjalan kaki dengan tenang, sendirian, tanpa senjata, berpakaian rapi tanpa lambang, sebagaimana ia selalu berpakaian.
 
 “Nyonya Haleth,” kata Lucan Ferrant. “Saya ingin Anda tahu bahwa saya tidak datang untuk kaum Anda.”
+
+[[tokoh:lucan]]
 
 “Saya tahu.”
 
@@ -11528,7 +11824,6 @@ Dan Liora Haleth duduk di sana sampai mataharinya tinggi, sambil memegang dua be
     id: 42,
     label: "Chapter 42",
     judul: "Yang Menolak Melepaskan",
-    bagian: "V",
     waktu: "Musim Tunas Tahun Perjanjian 111 sampai Musim Kelam Tahun Perjanjian 173",
     tempat: "Dunhollow, Vaernholm, dan tujuh wilayah di luar Dataran Morrowyn",
     sudut: "Ash kept by Liora",
@@ -11544,7 +11839,13 @@ Kell Maret yang menemukannya, karena Kell Maret yang disuruh membongkar lantai t
 
 Di atas lipatan kertas itu ada satu baris tulisan tangan yang sudah Liora kenal sejak ia berumur sebelas tahun.
 
+[[tokoh:liora]]
+
+[[kertas:lipatan evangeline]]
+
 *Untuk dibaca sesudahnya.*
+
+[[/kertas]]
 
 Suratnya pendek. Dua pertiga isinya mengenai takaran, lama pemakaian, bahan, tempat membeli, dan harga yang pantas untuk tiap bahan, disusun dalam urutan yang rapi, dengan catatan di pinggir bahwa pandai besi Dunhollow menjual besi tuanya terlalu murah dan sebaiknya diberi tahu.
 
@@ -11552,9 +11853,15 @@ Sepertiga sisanya mengenai hal-hal lain.
 
 Evangeline Veyra menulis bahwa peti kayu sebaiknya tidak dibuka terlalu sering karena abu beterbangan. Bahwa botol tanah liat lebih baik daripada botol kaca karena kaca memanaskan isinya di bawah matahari. Bahwa orang Morrowyn menyimpan abu orang luar sampai ada yang mengambilnya, dan karena tidak akan ada yang datang mengambilnya, Liora tidak perlu merasa berutang kepada siapa pun soal itu. Bahwa pagar petak atas tidak rusak, dan bahwa sumurnya harus diperiksa setiap musim.
 
+[[tokoh:evangeline]]
+
 Dan pada baris terakhir, tanpa pengantar apa pun, tanpa satu kata yang bisa disalahartikan sebagai perpisahan:
 
+[[kertas:surat evangeline]]
+
 *Selimut itu saya pakai sampai malam terakhir. Jangan berterima kasih.*
+
+[[/kertas]]
 
 [[bukti:surat-keenam]]
 
@@ -11656,6 +11963,8 @@ Yang pertama berkata bahwa dongeng itu lebih tua daripada Wangsa Veyra, dan bahw
 
 Yang kedua Nyonya Marisse Kalder.
 
+[[tokoh:marisse]]
+
 Liora menemukannya pada Musim Luruh Tahun Perjanjian 173, di sebuah rumah batu kecil di lereng utara bekas wilayah Thorne, enam puluh dua tahun sesudah malam di jalan utara Dunhollow. Perempuan itu salah satu dari dua belas yang selamat dari jamuan, dan satu-satunya dari dua belas itu yang masih hidup, dan ia sudah sangat lama tidak berbicara dengan siapa pun selain pelayan manusianya sendiri.
 
 “Saya tahu siapa Anda,” katanya. “Anda yang mengirimkan surat itu ke wilayah saya sembilan kali.”
@@ -11727,7 +12036,6 @@ Lalu ia membuka peti kayunya.
     id: 43,
     label: "Chapter 43",
     judul: "Kamu Siapa?",
-    bagian: "V",
     waktu: "Malam hari keenam sampai pagi hari ketujuh Musim Kelam, Tahun Perjanjian 173",
     tempat: "kamar di ujung timur Dunhollow, Dataran Morrowyn",
     sudut: "Ash kept by Liora",
@@ -11740,6 +12048,8 @@ Lalu ia membuka peti kayunya.
 Bagian ketiga tidak memerlukan apa pun yang tidak ada di dalam kamar tersebut.
 
 Itu hal pertama yang membuat Liora Haleth hampir tertawa di rumah batu Nyonya Kalder dua puluh dua hari sebelumnya, dan yang membuatnya hampir marah sepanjang perjalanan pulang, karena selama enam puluh dua tahun ia sudah berjalan ke tujuh wilayah di luar Dataran Morrowyn untuk mencari sesuatu yang sejak awal berada di dalam tasnya sendiri.
+
+[[tokoh:liora]]
 
 Abu di dalam wadah yang tidak berlubang.
 
@@ -11762,6 +12072,8 @@ Dan kemudian ia duduk di lantai papan kamar tersebut dan tidak bisa mengatakan a
 Enam puluh dua tahun ia tidak pernah menyebut nama itu dengan suara.
 
 Ia menuliskannya. Ia memikirkannya setiap hari, beberapa hari ratusan kali. Ia menjawab orang-orang yang bertanya tentang “orang itu” atau “vampir itu” atau “Tuan Putri” tanpa pernah sekali pun membetulkan istilah mereka.
+
+[[tokoh:evangeline]]
 
 Tetapi ia tidak pernah mengucapkannya, karena pada suatu titik di tahun ketiga atau keempat ia mendapati bahwa mengucapkan nama tersebut dengan suara di dalam kamar kosong membuat kamarnya terasa lebih kosong daripada sebelumnya, dan ia memutuskan bahwa ia tidak sanggup membayar harga itu dua kali.
 
@@ -11980,7 +12292,6 @@ Dan ia tidur lagi sampai lewat tengah hari, dan Liora Haleth tetap duduk di lant
     id: 44,
     label: "Chapter 44",
     judul: "Selimut Ini Bau",
-    bagian: "V",
     waktu: "Musim Kelam Tahun Perjanjian 173 sampai Musim Luruh Tahun Perjanjian 177",
     tempat: "Dunhollow, Dataran Morrowyn",
     sudut: "Ash kept by Liora",
@@ -11994,6 +12305,8 @@ Dewan kaum Haleth berkumpul pada hari kesembilan, karena sembilan hari adalah wa
 
 Nyonya Senna Rennet yang memimpin pertemuan itu. Umurnya dua puluh delapan tahun, cucu Odric Rennet, dan dinamai menurut kakak perempuan kakeknya sendiri, yaitu anak gembala berumur delapan tahun yang mati di lereng Petak Atas tiga puluh enam tahun sebelum ia lahir, dan ia belum pernah sekali pun dalam hidupnya melihat vampir.
 
+[[tokoh:senna]]
+
 “Jadi yang di lumbung itu,” katanya, “anak kecil.”
 
 “Ya.”
@@ -12001,6 +12314,8 @@ Nyonya Senna Rennet yang memimpin pertemuan itu. Umurnya dua puluh delapan tahun
 “Dan dia itu dia.”
 
 “Bukan,” kata Liora Haleth. “Dia bukan dia. Itu yang paling penting untuk dimengerti sebelum kalian memutuskan apa pun.”
+
+[[tokoh:liora]]
 
 Pemungutan suaranya berlangsung sampai pagi, dan hasilnya sembilan berbanding empat, dan keempat suara yang menolak datang dari keluarga yang masih menyimpan nama Bern Haleth di atas lemari mereka, yang menurut Liora adalah alasan yang tidak bisa dibantah oleh siapa pun, dirinya paling tidak.
 
@@ -12025,6 +12340,8 @@ Liora menolak kedudukan itu dua kali dan menerimanya pada kali ketiga.
 Ia menerimanya sesudah Nyonya Rennet mengatakan satu hal kepadanya di beranda dewan, dengan suara yang cukup pelan sehingga tidak satu pun dari kedua belas orang lainnya mendengarnya.
 
 “Kalau bukan Anda, maka saya,” kata perempuan itu. “Dan saya tidak mengenal anak tersebut sama sekali. Saya hanya mengenal apa yang dikerjakan Tuan Putri Caelrath di gedungnya sendiri, dan dua puluh enam nama di arsip kami yang masuk ke sana karena gedung itu.”
+
+[[tokoh:evangeline]]
 
 Anak itu tidak punya nama selama dua puluh enam hari.
 
@@ -12247,7 +12564,6 @@ Lalu ia pergi tidur, dan meninggalkan selimutnya di sana, dan tidak memintanya k
     id: 45,
     label: "Epilogue",
     judul: "Kenapa Kau Tidak Pernah Menurut",
-    bagian: "",
     waktu: "Malam hari ketiga puluh Musim Kelam, Tahun Perjanjian 199",
     tempat: "rumah pemegang keputusan kaum Haleth, Dunhollow, Dataran Morrowyn",
     sudut: "Ash kept by Liora",
@@ -12270,6 +12586,8 @@ Di arsip kaum Haleth, di ruangan yang dibangun khusus untuk itu enam puluh tahun
 Tidak ada satu nama pun yang hilang dari daftar tersebut karena nama itu tidak nyaman disimpan. Hal itu menjadi aturan tertulis kaum Haleth pada Tahun Perjanjian 120, dan pada Tahun Perjanjian 199 sudah hampir tidak ada seorang pun yang masih ingat bahwa aturan itu pernah diusulkan oleh satu orang saja dan sempat ditolak dua kali.
 
 Liora Haleth berumur dua ratus delapan tahun.
+
+[[tokoh:liora]]
 
 Ia sudah tidak berjalan ke mana-mana sejak dua tahun terakhir, karena kaki kanannya tidak mau lagi menahan berat badannya. Dewan datang kepadanya sekarang, delapan orang di ruang depan setiap Musim Luruh, dengan sabar, dan ia sudah tiga kali meminta mereka memilih orang lain dan mereka sudah tiga kali menolak dengan alasan yang menurutnya sama sekali tidak masuk akal.
 
