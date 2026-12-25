@@ -54,15 +54,21 @@
   };
 
   /* ============ KABAR KECIL ============ */
-  function kabar(html, klik) {
+  function kabar(html, klik, jenis) {
     const el = document.createElement(klik ? "button" : "div");
-    el.className = "pesan";
+    el.className = "pesan" + (jenis ? " " + jenis : "");
     el.innerHTML = html;
-    if (klik) { el.type = "button"; el.onclick = () => { el.remove(); klik(); }; }
-    const w = $("#kabar");
-    w.append(el);
-    while (w.children.length > 2) w.firstChild.remove();
-    setTimeout(() => { el.classList.add("pergi"); setTimeout(() => el.remove(), 650); }, 4200);
+    if (klik) { el.type = "button"; el.onclick = () => { el.remove(); keluarkanKabar(); klik(); }; }
+    if (jenis) { antreKabar.push(el); return keluarkanKabar(); }
+    $("#kabar").append(el); hitungMundur(el, 4200);
+  }
+  const hitungMundur = (el, ms) => setTimeout(() => { el.classList.add("pergi"); setTimeout(() => { el.remove(); keluarkanKabar(); }, 650); }, ms);
+  /* Temuan muncul satu per satu. Sisanya menunggu giliran supaya tidak ada yang terlewat, dan benda didahulukan. */
+  const antreKabar = [];
+  function keluarkanKabar() {
+    if (!antreKabar.length || $(".temuan", $("#kabar"))) return;
+    const k = antreKabar.findIndex(e => e.classList.contains("benda")), el = antreKabar.splice(Math.max(0, k), 1)[0];
+    $("#kabar").append(el); hitungMundur(el, 4500);
   }
 
   /* ============ SUARA ============ */
@@ -739,18 +745,27 @@
   let babI = -1, mesin = null;
   const pg = $("#panggung-baca"), geserBab = $("#maju-bab");
 
-  function temukan(tanda) {
+  /* tanda : penanda yang sudah dilewati pembaca. tampak: apakah penanda itu ada di halaman yang sedang dibuka.
+     Benda yang sudah tersimpan tetap diberitahukan sekali setiap kali babnya dibuka lagi. */
+  const sudahKabar = new Set();
+  function temukan(tanda, tampak) {
     let ada = false;
     for (const t of tanda) {
       const j = ["bukti", "tokoh", "lokasi"].find(x => t.dataset[x]), id = t.dataset[j];
       if (j === "lokasi" && !K.kunciTempat) continue;
-      if (data[j].includes(id)) continue;
+      const lama = data[j].includes(id);
+      if (lama && (j !== "bukti" || sudahKabar.has(id))) continue;
+      if (j === "bukti") sudahKabar.add(id);
+      if (lama && !tampak(t)) continue;
       const b = ({ bukti: BUKTI, tokoh: TOKOH, lokasi: TEMPAT })[j].find(x => x.id === id);
       if (!b) continue;
-      data[j].push(id); ada = true;
-      if (j === "bukti") { Suara.efek("temuan", .4); kabar(`Kept In ${aman(I.arsip.nama)}: <b>${aman(b.judul)}</b>`, () => bukaBukti(id)); }
-      else if (j === "tokoh") kabar(`Met In ${aman(I.tokoh.nama)}: <b>${aman(b.nama)}</b>`, () => { location.hash = "#/keepers/" + id; });
-      else kabar(`Unlocked In ${aman(I.peta.nama)}: <b>${aman(b.nama)}</b>`);
+      if (!lama) { data[j].push(id); ada = true; }
+      if (j === "bukti") {
+        Suara.efek("temuan", .4);
+        kabar(`<img src="${gbr(b.gambar)}" alt="" width="58" height="58"><span><small>${lama ? "Already In" : "Kept In"} ${aman(I.arsip.nama)}</small><b>${aman(b.judul)}</b></span>`, () => bukaBukti(id), "temuan benda");
+      }
+      else if (j === "tokoh") kabar(`Met In ${aman(I.tokoh.nama)}: <b>${aman(b.nama)}</b>`, () => { location.hash = "#/keepers/" + id; }, "temuan");
+      else kabar(`Unlocked In ${aman(I.peta.nama)}: <b>${aman(b.nama)}</b>`, null, "temuan");
     }
     if (ada) simpan();
   }
@@ -868,7 +883,8 @@
       if (tetap && this.peta[tetap] >= n && this.peta[tetap] <= akhirHal) par = tetap;
       this.par = par;
       catat(n === 0 ? 0 : par, (akhirHal + 1) / this.jumlah);
-      temukan(this.tanda.filter(t => t[0] <= akhirHal).map(t => t[1]));
+      const kini = new Set(this.tanda.filter(t => t[0] >= n).map(t => t[1]));
+      temukan(this.tanda.filter(t => t[0] <= akhirHal).map(t => t[1]), t => kini.has(t));
       if (akhirHal >= this.jumlah - 1) tamat();
       tampilMaju(n, D ? (this.jumlah - 1) - (this.jumlah - 1) % 2 : this.jumlah - 1, `${akhirHal + 1} Of ${this.jumlah}`);
       geserBab.step = D ? 2 : 1;
@@ -904,7 +920,7 @@
       while (a < b) { const c = (a + b) >> 1; if (this.p[c].getBoundingClientRect().bottom > r.top + 30) b = c; else a = c + 1; }
       this.par = this.g.scrollTop < 40 ? 0 : a;
       catat(this.par, m);
-      temukan(this.t.filter(t => t.getBoundingClientRect().top < r.bottom - 40));
+      temukan(this.t.filter(t => t.getBoundingClientRect().top < r.bottom - 40), t => t.getBoundingClientRect().top > r.top - 40);
       if (m > .995) tamat();
       geserBab.step = 1;
       tampilMaju(Math.round(m * 1000), 1000, Math.round(m * 100) + "%");
@@ -945,10 +961,10 @@
     /* Kertasnya ikut muncul begitu baris pertamanya mulai ditulis. */
     tampak(e) { e.classList.remove("belum"); e.parentNode.classList.remove("belum"); }
     siapkan() {
-      temukan(this.blok.slice(0, this.b).filter(b => b.classList.contains("tanda")));
+      temukan(this.blok.slice(0, this.b).filter(b => b.classList.contains("tanda")), () => false);
       while (this.b < this.blok.length && !this.blok[this.b].dataset.n) {
         const e = this.blok[this.b++]; this.tampak(e);
-        if (e.classList.contains("tanda")) temukan([e]);
+        if (e.classList.contains("tanda")) temukan([e], () => true);
       }
       const e = this.blok[this.b];
       if (!e) {
@@ -1024,6 +1040,7 @@
     mesin = new ({ buku: Buku, gulir: Gulir, ketik: Ketik }[S.mode] || Buku)(i, par, diAkhir);
   }
   async function bukaBab(i, par, diAkhir) {
+    sudahKabar.clear();
     babI = i;
     const b = BAB[i];
     $("#judul-bab").textContent = b.label !== b.judul ? `${b.label}. ${b.judul}` : b.judul;
