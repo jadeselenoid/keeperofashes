@@ -405,6 +405,11 @@
     const [x, y, h, r] = t.wajah || [50, 7, 22, 0], z = 60 / h, w = z * 89.6;
     return `width:${w.toFixed(1)}%;left:${(50 - x * w / 100).toFixed(1)}%;top:${(12 - y * z).toFixed(1)}%;transform-origin:${x}% ${y}%;transform:rotate(${r || 0}deg);`;
   };
+  /* Sosok besar di tengah: tinggi kepala dan letak puncak rambut disamakan untuk semua tokoh, jadi semuanya tampil setengah badan. */
+  const sosok = (berkas, t, alt, ukur) => {
+    const [x, y, h, , tengah = x] = ukur || t.wajah || [50, 7, 22], z = 24.2 / h;
+    return `<div class="badan-sosok"><img class="sosok" src="${gbr(berkas)}" alt="${alt}" style="height:${(z * 100).toFixed(1)}%;top:${(8 - y * z).toFixed(1)}%;translate:-${tengah}% 0" width="840" height="1050"></div>`;
+  };
   function renderKeepers(id) {
     const ada = TOKOH.find(t => t.id === id && tokohTerbuka(t));
     if (!ada || ada.id !== tokohKini) wujud = 0;
@@ -417,12 +422,12 @@
     const kutip = t.kutipan && (t.kutipan.bab < 2 || sudahSelesai(t.kutipan.bab));
     $("#panggung-tokoh").classList.toggle("belum-kenal", belum);
     $("#panggung-tokoh").innerHTML = belum ? `
-      <div class="relung"><div class="nyala"></div><img class="sosok" src="${gbr(t.gambar)}" alt="" style="translate:-${(t.wajah || [50])[0]}% 0" width="840" height="1050"><div class="kabut"></div></div>
+      <div class="relung"><div class="nyala"></div>${sosok(t.gambar, t, "")}<div class="kabut"></div></div>
       <div class="riwayat berbingkai jatidiri"><h3>${aman(I.terkunci)}</h3><p class="gelar">No Keeper Met Yet</p><div class="pembatas"></div><p class="desk">Tokoh muncul di sini setelah kamu bertemu mereka di dalam cerita.</p>
         <a class="tombol" href="#/baca/${(BAB[babKe(data.terakhir)] || BAB[0]).id}">Start Reading</a></div>` : `
       <div class="relung" data-s="${t.sisi}" style="${gayaTutup(t)}">
         <div class="nyala"></div>
-        <img class="sosok" src="${gbr(berkas)}" alt="${aman(t.nama)}" style="translate:-${(t.wajah || [50])[0]}% 0" width="840" height="1050">
+        ${sosok(berkas, t, aman(t.nama), g2 && wujud ? g2.wajah : null)}
         <div class="kabut"></div>
       </div>
       <div class="riwayat berbingkai jatidiri">

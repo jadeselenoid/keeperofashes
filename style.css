@@ -207,12 +207,13 @@ svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-l
 #keepers .kepala-halaman .arti{margin:0}
 .riwayat .pembatas{width:100%}
 #panggung-tokoh{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,1.15fr) minmax(0,1fr);grid-template-areas:"kiri tokoh kanan";gap:clamp(10px,1.6vw,30px);align-items:center;max-width:1560px;margin:0 auto}
-.relung{grid-area:tokoh;position:relative;height:calc(100vh - 368px);min-height:380px;max-height:760px}
+.relung{grid-area:tokoh;align-self:start;position:relative;height:calc(100vh - 368px);min-height:380px;max-height:760px}
 .jatidiri{grid-area:kiri}.lini{grid-area:kanan}
 /* Sosok dibaurkan ke aula: cahaya di belakang, warna diturunkan, kaki larut ke kabut yang sama dengan lantai. */
 .nyala{position:absolute;inset:0 -12% 6%;background:radial-gradient(closest-side,rgba(126,150,205,.34),rgba(80,96,150,.12) 60%,transparent)}
 .relung[data-s="morrowyn"] .nyala{background:radial-gradient(closest-side,rgba(190,120,92,.28),rgba(90,70,100,.12) 60%,transparent)}
-.relung .sosok{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;filter:brightness(1.06) saturate(.88) contrast(.97) drop-shadow(0 0 26px rgba(10,12,24,.75));animation:sosok .9s var(--lengkung) both;-webkit-mask-image:var(--tutup,linear-gradient(#000 76%,rgba(0,0,0,.72) 87%,transparent 99%));mask-image:var(--tutup,linear-gradient(#000 76%,rgba(0,0,0,.72) 87%,transparent 99%))}
+.relung .sosok{position:absolute;left:50%;height:100%;width:auto;max-width:none;filter:brightness(1.06) saturate(.88) contrast(.97) drop-shadow(0 0 26px rgba(10,12,24,.75));animation:sosok .9s var(--lengkung) both;-webkit-mask-image:var(--tutup,none);mask-image:var(--tutup,none)}
+.badan-sosok{position:absolute;inset:0 -16%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 76%,rgba(0,0,0,.72) 87%,transparent 99%);mask-image:linear-gradient(#000 76%,rgba(0,0,0,.72) 87%,transparent 99%)}
 .kabut{position:absolute;left:-22%;right:-22%;bottom:-5%;height:46%;pointer-events:none;background:radial-gradient(48% 46% at 34% 74%,rgba(120,134,176,.20),transparent),radial-gradient(46% 40% at 68% 82%,rgba(110,122,164,.18),transparent),radial-gradient(58% 60% at 50% 96%,rgba(9,10,18,.95),rgba(9,10,18,.55) 50%,transparent)}
 .arca.gelap img{filter:brightness(0) opacity(.8)!important}
 @keyframes sosok{from{opacity:0;transform:translateY(18px)}}
